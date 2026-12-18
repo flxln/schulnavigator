@@ -50,7 +50,6 @@ schulnavigator/
 │   ├── fuer-entwickler.md             # Setup, Deploy, Wartung
 │   └── lokal-testen-und-anschauen.md  # Dev-Server, Testrouten, Build-Check
 │
-├── auftraggeber/                      # Submodule — Material/Doku, nicht im Docker-Image
 ├── protokolle/                        # Submodule — Protokolle, nicht in Build/Runtime
 │
 └── app/                               # Next.js (npm-Projektroot) = Docker-Build-Kontext
@@ -95,11 +94,11 @@ Vollständiger ADR-Index: [`dokumentation/entscheidungen.md`](./dokumentation/en
 
 ## Laufzeit & Docker — Submodule (Pflicht für Agenten)
 
-Die Ordner **`auftraggeber/`** und **`protokolle/`** sind **Git-Submodule** (eigene Repos). Sie gehören **nicht** in Docker-Build oder Laufzeit der App.
+**`protokolle/`** ist ein Git-Submodule. Das Archiv der Auftraggeber-Unterlagen liegt als eigenes Repo [`flxln/schulnavigator-auftraggeber`](https://github.com/flxln/schulnavigator-auftraggeber). Ein Clone des Hauptrepos enthält es nicht. Beides gehört nicht in Docker-Build oder Laufzeit der App.
 
 - **Build-Kontext und Image:** nur [`app/`](./app/) (`COPY . .` im Dockerfile).
-- **Verboten für Agenten:** Build-Skripte, Imports oder Deploy-Schritte, die `../auftraggeber` oder `../protokolle` zur Laufzeit voraussetzen — ohne kopierte Ressource unter `app/`.
-- **Stattdessen:** benötigte Dateien nach `app/public/`, `app/data/`, `app/scripts/reference/` usw. **kopieren** und versionieren.
+- **Verboten für Agenten:** Build-Skripte, Imports oder Deploy-Schritte, die `../auftraggeber` oder `../protokolle` zur Laufzeit voraussetzen, ohne kopierte Ressource unter `app/`.
+- **Stattdessen:** benötigte Dateien nach `app/public/`, `app/data/`, `app/scripts/reference/` usw. kopieren und versionieren.
 
 Vollständige Regeln, Ursache des Coolify-Fehlers (Mai 2026) und Checkliste: [`dokumentation/build-kontext-submodule-regeln.md`](./dokumentation/build-kontext-submodule-regeln.md).
 
@@ -107,7 +106,7 @@ Vollständige Regeln, Ursache des Coolify-Fehlers (Mai 2026) und Checkliste: [`d
 
 ## UI & Design-Tokens (GS39)
 
-- Auftraggeber-Quelle: `auftraggeber/material/UI-Vorschläge/colors_and_type.css`
+- Eingecheckte Token-Quelle: `app/scripts/reference/colors_and_type.css` (Original im Archiv-Repo `schulnavigator-auftraggeber`)
 - App: `app/app/gs39-tokens.css` + semantische Tailwind-Klassen in `globals.css` (kein Dark Mode)
 - Vor Build: `npm run validate:tokens` (auch in `npm run build`)
 - Nach Änderung an der Auftraggeber-CSS: `gs39-tokens.css` anpassen und Referenzkopie `app/scripts/reference/colors_and_type.css` für Docker mitpflegen
@@ -181,7 +180,7 @@ Kurzfassung (vorläufig):
 
 | Zweck                                           | Datei                                      |
 | ----------------------------------------------- | ------------------------------------------ |
-| Was muss mit Auftraggebern geklärt werden?      | `auftraggeber/auftraggeber-gespraech.md`   |
+| Auftraggeber-Unterlagen (Archiv, separates Repo) | https://github.com/flxln/schulnavigator-auftraggeber |
 | Was ist technisch noch offen?                   | `dokumentation/technische-fragen.md`       |
 | Welche Entscheidungen wurden bereits getroffen? | `dokumentation/entscheidungen.md`          |
 | Wie wird deployed?                              | `dokumentation/adr/001-hosting-coolify.md` |

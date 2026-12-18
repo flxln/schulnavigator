@@ -1,6 +1,6 @@
 # Content-Verzeichnisstruktur
 
-Kanonische Referenz für alle Inhalte des Schulnavigators. Zwei Zonen: Autorenzone (Submodule, kein Docker-Image) und Laufzeitzone (`app/`, im Image).
+Kanonische Referenz für alle Inhalte des Schulnavigators. Zwei Zonen: Autorenzone (Archiv-Repo `schulnavigator-auftraggeber`, kein Docker-Image, nicht mehr Submodule des Hauptrepos) und Laufzeitzone (`app/`, im Image).
 
 Verwandte Entscheidungen: [ADR-006](./adr/006-raum-viewer-gyro-hotspots.md) (Gyro), [ADR-010](./adr/010-dialog-cutscene-gated-audio.md) (Dialog-Audio), [ADR-003](./adr/003-content-mvp-json-directus.md) (Directus-Zielbild), [build-kontext-submodule-regeln.md](./build-kontext-submodule-regeln.md).
 
@@ -25,7 +25,7 @@ Slugs sind durch gedruckte QR-Codes physisch fixiert. Keine Umbenennung ohne neu
 | 11 | `schulsozialarbeit` | Schulsozialarbeiterzimmer | — | ❌ Foto fehlt |
 | 12 | `schulhof` | Schulhof | `017-360-Schulhof.JPG` | ✅ 360° (Minimalstation, ADR-020) |
 
-Vollständige Zuordnung Slug ↔ Rohfoto ↔ HTML-Referenz: [`auftraggeber/material/stationen/zuordnung-stationen-bilder.md`](../auftraggeber/material/stationen/zuordnung-stationen-bilder.md).
+Vollständige Zuordnung Slug ↔ Rohfoto ↔ HTML-Referenz: [`zuordnung-stationen-bilder.md`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/material/stationen/zuordnung-stationen-bilder.md) im Archiv-Repo.
 
 Stationen mit Dialog-Audio (MVP): `daz`, `pc-raum`.
 
@@ -35,10 +35,10 @@ Stationen mit Dialog-Audio (MVP): `daz`, `pc-raum`.
 
 | Zone | Pfad | Rolle | Im Docker-Image? |
 |------|------|--------|------------------|
-| Autoren- & Rohmaterial | `auftraggeber/material/` | Schule/MPZ liefert, Varianten, Rohaudio | **Nein** |
+| Autoren- & Rohmaterial | Archiv-Repo `schulnavigator-auftraggeber`, Pfad `material/` | Schule/MPZ liefert, Varianten, Rohaudio | **Nein** |
 | Laufzeit-Content | `app/data/`, `app/public/`, `app/content/` | Versioniert, deploybar | **Ja** |
 
-**Workflow:** Rohmaterial in `auftraggeber/` → nach Freigabe **kopieren** (nicht verlinken) nach `app/`.
+**Workflow:** Rohmaterial ins Archiv-Repo. Nach Freigabe nach `app/` kopieren. Ein Clone des Hauptrepos enthält das Archiv nicht.
 
 ---
 

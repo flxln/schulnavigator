@@ -8,6 +8,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Build- und Laufzeitkontext (Schulnavigator)
 
-Dieses Verzeichnis (`app/`) ist der **einzige** Docker-Build-Kontext und die Laufzeit-App. Die Git-Submodule **`auftraggeber/`** und **`protokolle/`** (eine Ebene darüber) dürfen **nicht** in Build-Skripte, Imports oder Deploy-Schritte eingebunden werden, ohne dass die benötigten Dateien **hier** liegen (z. B. `scripts/reference/`, `public/`, `data/`).
+Dieses Verzeichnis (`app/`) ist der **einzige** Docker-Build-Kontext und die Laufzeit-App. Das Submodule **`protokolle/`** und das separate Archiv-Repo **`schulnavigator-auftraggeber`** dürfen nicht in Build-Skripte, Imports oder Deploy-Schritte eingebunden werden, ohne dass die benötigten Dateien **hier** liegen (z. B. `scripts/reference/`, `public/`, `data/`).
 
 Regeln, Ursache des Deploy-Fehlers `validate:tokens` / `/auftraggeber/...` und Checkliste: [`../dokumentation/build-kontext-submodule-regeln.md`](../dokumentation/build-kontext-submodule-regeln.md).

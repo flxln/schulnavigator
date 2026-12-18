@@ -1,6 +1,6 @@
 # Brand-Assets (GS39 Jubiläum 2026)
 
-Statische Marken-Dateien für den Schulnavigator. Werden **versioniert und committed** — sie müssen im Coolify-Docker-Build unter `app/public/` liegen (Submodule `auftraggeber/` ist im Image nicht verfügbar).
+Statische Marken-Dateien für den Schulnavigator. Werden versioniert und committed. Sie müssen im Coolify-Docker-Build unter `app/public/` liegen. Das Archiv-Repo ist im Image nicht verfügbar.
 
 ## Git-Policy
 
@@ -17,9 +17,9 @@ Nicht in `.gitignore` aufnehmen.
 
 Kopiert bzw. abgeleitet aus:
 
-`auftraggeber/Virtueller Schulrundgang/assets/`
+`schulnavigator-auftraggeber` (`Virtueller Schulrundgang/assets/`)
 
-Design-System-Doku: `auftraggeber/material/UI-Vorschläge/UI-vorschlag-website.md`
+Design-System-Doku: `material/UI-Vorschläge/UI-vorschlag-website.md` im selben Archiv-Repo.
 
 ## Verwendung in der App
 

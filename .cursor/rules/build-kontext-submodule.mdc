@@ -10,7 +10,8 @@ Vollständig: `dokumentation/build-kontext-submodule-regeln.md`
 ## Kurzregel
 
 - **Docker-Build-Kontext und Laufzeit-Image:** nur `app/` (`COPY . .` im Dockerfile, Coolify Base Directory `/app`).
-- **Git-Submodule** `auftraggeber/` und `protokolle/` (eine Ebene über `app/`): Doku/Material — **nicht** ins Image, **nicht** zur Laufzeit importieren.
+- **Git-Submodule** `protokolle/` (eine Ebene über `app/`): Doku, nicht ins Image, nicht zur Laufzeit importieren.
+- **Archiv** [`flxln/schulnavigator-auftraggeber`](https://github.com/flxln/schulnavigator-auftraggeber): eigenes Repo, nicht mehr Submodule. Build und Laufzeit laufen ohne den Ordner `auftraggeber/`.
 
 ## Verboten
 
@@ -26,7 +27,7 @@ Vollständig: `dokumentation/build-kontext-submodule-regeln.md`
 | Stationen | `data/stations.json` |
 | Medien | `public/` |
 
-Nach Übernahme aus dem Submodule: Kopie in `app/` versionieren und README am Zielordner pflegen.
+Nach Übernahme aus dem Archiv: Kopie in `app/` versionieren und README am Zielordner pflegen.
 
 ## Vor Deploy prüfen
 

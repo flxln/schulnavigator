@@ -157,7 +157,7 @@ Alle Befehle im Verzeichnis `app/` ausführen.
 | `npm run format`       | Prettier (Dateien überschreiben) |
 | `npm run format:check` | Prettier nur prüfen              |
 | `npm run test`         | Vitest (u. a. Merge Schulhaus ↔ `stations.json`, Issue #14)   |
-| `npm run validate:tokens` | Prüft `app/gs39-tokens.css` gegen `auftraggeber/.../colors_and_type.css` (lokal) bzw. `app/scripts/reference/colors_and_type.css` (Docker, nur `app/` als Kontext) — wird von `build` mitaufgerufen |
+| `npm run validate:tokens` | Prüft `app/gs39-tokens.css` gegen `app/scripts/reference/colors_and_type.css`. Liegt das Archiv lokal unter `auftraggeber/`, wird dessen CSS verglichen. Wird von `build` mitaufgerufen |
 | `npm run validate:stations` | Prüft `bild`- und `quelle`-Pfade unter `public/`; warnt bei extremem Hotspot-**y** (Heuristik, sichtbarer Ausschnitt nach Auto-Zoom) — wird von `build` mitaufgerufen |
 | `npm run validate:coach` | Prüft Coach-JSON gegen Schema und `stations.json` — wird von `build` mitaufgerufen |
 | `npm run validate:embed-allowlist` | Prüft `data/embed-allowlist.json` — wird von `build` mitaufgerufen |
@@ -215,7 +215,7 @@ Planung: [schuelermedien-deploy-trennung](../dokumentation/planung/schuelermedie
 
 | Pfad | Rolle |
 | ---- | ----- |
-| `auftraggeber/material/UI-Vorschläge/colors_and_type.css` | Source of Truth (Auftraggeber, außerhalb Docker-Kontext) |
+| `app/scripts/reference/colors_and_type.css` | Eingecheckte Quelle (Build, Docker). Original im Archiv-Repo `schulnavigator-auftraggeber` |
 | `app/app/gs39-tokens.css` | App-Kopie der `:root`-Variablen |
 | `app/lib/school-theme.ts` | `SCHOOL_ID = 'gs39'` (MVP eine Schule; später pro Mandant) |
 | `app/scripts/reference/colors_and_type.css` | Referenzkopie für `validate:tokens` im Docker-Build |
@@ -245,7 +245,7 @@ Der Viewer skaliert **höhenbasiert** (`ROOM_VIEWER_HEIGHT_CSS` = `min(50vh, 360
 
 **Beispiel Smartphone** (~390 px Viewport-Breite, 360 px Viewer-Höhe): sinnvoller Pan ab ca. **2,2 : 1** Quellbild; **2,5 : 1** ist komfortabel (z. B. 2500×1000 px).
 
-Zuordnung Foto ↔ Station: [`auftraggeber/material/stationen/zuordnung-stationen-bilder.md`](../auftraggeber/material/stationen/zuordnung-stationen-bilder.md). Demo mit Hotspots: `/raum/musik` — Gyro auf dem iPhone nur unter **HTTPS** testen (siehe [lokal-testen-und-anschauen.md](./lokal-testen-und-anschauen.md)).
+Zuordnung Foto ↔ Station: [`zuordnung-stationen-bilder.md`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/material/stationen/zuordnung-stationen-bilder.md) im Archiv-Repo. Demo mit Hotspots: `/raum/musik` — Gyro auf dem iPhone nur unter **HTTPS** testen (siehe [lokal-testen-und-anschauen.md](./lokal-testen-und-anschauen.md)).
 
 ### Equirectangular 360° (Sphere-Viewer, ADR-018)
 
@@ -599,17 +599,17 @@ Kein `--delete` beim rsync ohne `--prune`. SSH-User: NOPASSWD für `sudo rsync` 
 docker exec -u nextjs <container_id> test -r /app/public/media && echo OK
 ```
 
-### Fehler beim Clone: private Git-Submodule
+### Fehler beim Clone: privates Git-Submodule
 
-**Typische Logzeilen:** `fatal: could not read Username for 'https://github.com'` / `Failed to clone 'auftraggeber'` nach `git submodule update`.
+**Typische Logzeilen:** `fatal: could not read Username for 'https://github.com'` / `Failed to clone 'protokolle'` nach `git submodule update`.
 
-**Ursache:** Das Repo [`/.gitmodules`](../.gitmodules) verweist auf **private** GitHub-Repos per HTTPS. Coolify klont zuerst das Hauptrepo, führt dann **`git submodule update`** aus — dafür gibt es **keine** Anmeldedaten für die Submodule-URLs.
+**Ursache:** [`.gitmodules`](../.gitmodules) verweist auf das private Repo `schulnavigator-protokolle` per HTTPS. Coolify klont das Hauptrepo und führt danach `git submodule update` aus. Dafür fehlen Anmeldedaten. `schulnavigator-auftraggeber` steht nicht mehr in `.gitmodules`.
 
-**Wichtig:** Der **Docker-Build** nutzt nur den Ordner [`app/`](../app/) (`COPY . .` im `Dockerfile`). Die Submodule liegen **außerhalb** von `app/` und werden für das Image **nicht** benötigt.
+**Wichtig:** Der Docker-Build nutzt nur den Ordner [`app/`](../app/) (`COPY . .` im `Dockerfile`). `protokolle/` liegt außerhalb von `app/` und wird für das Image nicht benötigt.
 
-**Lösung (empfohlen):** In Coolify bei der Application unter **Advanced** / **Build** die Option **Submodules** (o. ä.) **deaktivieren** — dann wird nur das Hauptrepo geklont, der Build aus `app/` kann normal laufen.
+**Lösung:** In Coolify bei der Application unter Advanced / Build die Option Submodules deaktivieren. Dann wird nur das Hauptrepo geklont.
 
-**Alternativen:** dieselbe **GitHub-App** (oder Deploy-Key) auch auf die Repos `schulnavigator-auftraggeber` und `schulnavigator-protokolle` mit Leserechten installieren; oder Submodule-URLs in `.gitmodules` auf **SSH/relative Pfade** umstellen (Coolify-Doku / GitHub-Org gleicher Owner).
+**Alternative:** dieselbe GitHub-App (oder ein Deploy-Key) mit Leserecht auf `schulnavigator-protokolle` installieren.
 
 ### Zugang & Embedding (ADR-021)
 

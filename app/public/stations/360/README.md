@@ -27,7 +27,7 @@ Export: `node scripts/export-pano-equirect.mjs` (aus `app/`, macOS `sips`).
 
 ## Produktionsvorbereitung
 
-Rohdateien unter `auftraggeber/material/stationen-360-pano/flat/{slug}/raw/*360*.JPG`;
-freigegebene Exporte unter `auftraggeber/.../equirect/{slug}/export/`.
+Rohdateien im Archiv-Repo unter `material/stationen-360-pano/flat/{slug}/raw/*360*.JPG`;
+freigegebene Exporte unter `material/stationen-360-pano/equirect/{slug}/export/`.
 
 Validierung läuft automatisch beim Build (`npm run validate:stations`).

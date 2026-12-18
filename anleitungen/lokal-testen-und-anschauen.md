@@ -400,7 +400,7 @@ DevTools: Mobilgerät simulieren (Geräte-Modus, pointer: coarse) — reicht fü
 
 Embed-URL in `stations.json` (`lesewelt-beruehmte-personen.quelle`) muss eine veröffentlichte `read.bookcreator.com`-URL sein. Hotspot-Koordinaten ggf. mit `?hotspot-calib=1` nachjustieren.
 
-**Design-Tokens:** Farben und Typo folgen [`auftraggeber/material/UI-Vorschläge/colors_and_type.css`](../auftraggeber/material/UI-Vorschläge/colors_and_type.css) (Kopie in `app/app/gs39-tokens.css`). **Dark Mode** der App ist bewusst deaktiviert (Papier-Look).
+**Design-Tokens:** Farben und Typo folgen [`app/scripts/reference/colors_and_type.css`](../app/scripts/reference/colors_and_type.css) (Laufzeitkopie in `app/app/gs39-tokens.css`). **Dark Mode** der App ist bewusst deaktiviert (Papier-Look).
 
 ---
 
@@ -450,4 +450,4 @@ Protokoll und Fahrplan des abgeschlossenen Termins: [`2026-06-10-mpz-demo-meetin
 3. `npm run test` ohne Fehler
 4. Manuell `/`, `/raum/musik` und eine zweite Station im Browser geöffnet
 
-Bei Fragen zum Datenmodell oder zu Stationen: [`data/stations.json`](../app/data/stations.json) und [`auftraggeber/material/stationen/zuordnung-stationen-bilder.md`](../auftraggeber/material/stationen/zuordnung-stationen-bilder.md).
+Bei Fragen zum Datenmodell oder zu Stationen: [`data/stations.json`](../app/data/stations.json) und [`zuordnung-stationen-bilder.md`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/material/stationen/zuordnung-stationen-bilder.md) im Archiv-Repo.

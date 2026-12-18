@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Equirectangular 2:1 Export: Rohdateien (Submodule) → optimiertes JPG
+ * Equirectangular 2:1 Export: Rohdateien (Archiv-Repo) → optimiertes JPG
  * in auftraggeber/.../equirect/{slug}/export/ + Kopie nach app/public/stations/360/.
+ * Das Archiv ist kein Submodule. Bei Bedarf lokal nach ../auftraggeber klonen.
  *
  * Voraussetzung: macOS sips (lokal, nicht im Docker-Build).
  * Aufruf: node scripts/export-pano-equirect.mjs  (aus app/)
@@ -118,8 +119,10 @@ function exportOne({ slug, src }) {
 }
 
 if (!existsSync(panoRoot)) {
-  console.error(`Submodule-Pfad nicht gefunden: ${panoRoot}`)
-  console.error('Bitte „git submodule update --init auftraggeber“ ausführen.')
+  console.error(`Archiv-Pfad nicht gefunden: ${panoRoot}`)
+  console.error(
+    'Das Archiv ist kein Submodule. Bei Bedarf: git clone https://github.com/flxln/schulnavigator-auftraggeber.git auftraggeber',
+  )
   process.exit(1)
 }
 

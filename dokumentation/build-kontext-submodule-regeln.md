@@ -22,28 +22,29 @@ validate:tokens: ENOENT: no such file or directory, open '/auftraggeber/.../colo
 
 ---
 
-## Zwei getrennte Repos neben `app/` (Git-Submodule)
+## Repos neben der App
 
-Im Hauptrepo [`flxln/schulnavigator`](https://github.com/flxln/schulnavigator) sind zwei **Submodule** eingetragen ([`.gitmodules`](../.gitmodules)):
+Im Hauptrepo [`flxln/schulnavigator`](https://github.com/flxln/schulnavigator) ist ein **Submodule** eingetragen ([`.gitmodules`](../.gitmodules)):
 
 | Pfad | Repo | Inhalt (typisch) |
 |------|------|------------------|
-| [`auftraggeber/`](../auftraggeber/) | `schulnavigator-auftraggeber` | Gesprächsnotizen, Schul-Material, Design-Quellen (`colors_and_type.css`), Stationstexte |
 | [`protokolle/`](../protokolle/) | `schulnavigator-protokolle` | Gesprächsprotokolle, Analysen |
 
-Diese Ordner sind **Dokumentation und Auftraggeber-Material** — kein Teil der Next.js-App und **nicht** im Produktions-Docker-Image.
+Das Archiv [`flxln/schulnavigator-auftraggeber`](https://github.com/flxln/schulnavigator-auftraggeber) (Gesprächsnotizen, Schul-Material, Design-Quellen, Roh-Panoramen) ist ein eigenes Repo. Es steht nicht mehr in `.gitmodules`. Ein Clone des Hauptrepos legt den Ordner `auftraggeber/` nicht an.
 
-Coolify klont oft **nur** das Hauptrepo (Submodule deaktiviert). Selbst mit Submodule: der **Docker-Build-Kontext bleibt `app/`** — die Submodule liegen **eine Ebene darüber** und landen nicht in `COPY . .`.
+Beides ist Dokumentation und Auftraggeber-Material, kein Teil der Next.js-App und nicht im Produktions-Docker-Image.
+
+Coolify klont oft nur das Hauptrepo (Submodules deaktiviert). Der Docker-Build-Kontext bleibt `app/`. `protokolle/` liegt eine Ebene darüber und landet nicht in `COPY . .`.
 
 ---
 
 ## Was gilt für Docker und Laufzeit
 
-| Bereich | Build-Kontext / Image | Submodule `auftraggeber/`, `protokolle/` |
+| Bereich | Build-Kontext / Image | `protokolle/`, Archiv `auftraggeber` |
 |---------|------------------------|-------------------------------------------|
-| Coolify / `docker build` in `app/` | nur `app/` | **nicht** enthalten |
-| Laufzeit-Container (Next.js standalone) | nur gebautes `app/` | **nicht** mounten oder importieren |
-| Lokale Entwicklung (volles Repo) | `npm` in `app/`, Submodule lesbar | zum **Lesen** von Specs/Material OK |
+| Coolify / `docker build` in `app/` | nur `app/` | nicht enthalten |
+| Laufzeit-Container (Next.js standalone) | nur gebautes `app/` | nicht mounten oder importieren |
+| Lokale Entwicklung | `npm` in `app/` | `protokolle/` liegt im Clone. Das Archiv nur, wenn es separat geklont wurde |
 
 **Deployment** ([ADR-001](./adr/001-hosting-coolify.md), [`anleitungen/fuer-entwickler.md`](../anleitungen/fuer-entwickler.md)): Base Directory **`/app`**, Dockerfile in `app/`.
 
@@ -57,7 +58,7 @@ Coolify klont oft **nur** das Hauptrepo (Submodule deaktiviert). Selbst mit Subm
 
 3. **Assets für die Website** (Bilder, Audio, Video, JSON-Content): unter `app/public/`, `app/data/` o. ä. ablegen — nicht zur Laufzeit aus `auftraggeber/material/` streamen.
 
-4. **Nach Übernahme aus dem Submodule:** Referenz-/Snapshot-Dateien in `app/` pflegen und in einer README unter dem Zielordner kurz dokumentieren (siehe [`app/scripts/reference/README.md`](../app/scripts/reference/README.md)).
+4. **Nach Übernahme aus dem Archiv:** Referenz-/Snapshot-Dateien in `app/` pflegen und in einer README unter dem Zielordner kurz dokumentieren (siehe [`app/scripts/reference/README.md`](../app/scripts/reference/README.md)).
 
 5. **Submodule nicht „für Deploy mitdenken“** — kein `COPY ../auftraggeber` im Dockerfile, kein Erweitern des Build-Kontexts auf Repo-Root, außer es gibt einen expliziten, dokumentierten ADR dazu.
 
@@ -77,7 +78,7 @@ Coolify klont oft **nur** das Hauptrepo (Submodule deaktiviert). Selbst mit Subm
 | Dialog-Audio (geschützt) | `app/content/` | `content/dialog-audio/{slug}/` |
 | QR-PNGs (generiert) | `app/public/qr/` | `npm run generate:qr` |
 
-**Source of Truth** für Auftraggeber-Themen bleibt im Submodule; die **App** nutzt die **kopierte, versionierte** Fassung im Hauptrepo.
+Die App nutzt die kopierte, versionierte Fassung im Hauptrepo. Originale der Auftraggeber-Unterlagen liegen im Archiv-Repo.
 
 ---
 
@@ -85,17 +86,17 @@ Coolify klont oft **nur** das Hauptrepo (Submodule deaktiviert). Selbst mit Subm
 
 | Rolle | Pfad |
 |-------|------|
-| Source of Truth (Submodule, lokal) | `auftraggeber/material/UI-Vorschläge/colors_and_type.css` |
+| Original (Archiv-Repo, nicht im Clone) | `material/UI-Vorschläge/colors_and_type.css` in `schulnavigator-auftraggeber` |
+| Eingecheckte Quelle für den Build | `app/scripts/reference/colors_and_type.css` |
 | Runtime / Tailwind | `app/app/gs39-tokens.css` |
-| Docker-Build / CI ohne Submodule | `app/scripts/reference/colors_and_type.css` |
-| Validierung | `npm run validate:tokens` — bevorzugt Submodule-Pfad, sonst `scripts/reference/` |
+| Validierung | `npm run validate:tokens`. Liegt ein lokaler Checkout des Archivs unter `auftraggeber/`, wird der verglichen, sonst die Referenzkopie. |
 
 Workflow bei Token-Änderung:
 
-1. Auftraggeber-CSS anpassen (Submodule)
+1. `app/scripts/reference/colors_and_type.css` anpassen
 2. `app/app/gs39-tokens.css` synchronisieren
-3. `app/scripts/reference/colors_and_type.css` kopieren/aktualisieren
-4. `cd app && npm run validate:tokens && npm run build`
+3. `cd app && npm run validate:tokens && npm run build`
+4. Dieselbe CSS bei Bedarf ins Archiv-Repo übernehmen
 
 ---
 
@@ -119,7 +120,7 @@ Workflow bei Token-Änderung:
 | Coolify / Docker | `COPY . .` kopiert nur **gesmudgte** Working-Copy-Dateien. Coolify muss LFS beim Clone smudgen (`git lfs pull` o. ä.). **Vor Massen-Rollout:** eine Datei deployen und Live-Room prüfen (siehe unten). |
 | Erster LFS-Push | Nach Push: `https://schulnavigator.mpz.schule/raum/musik` — Bild sichtbar? Wenn kaputt: Build um `git-lfs` + `git lfs pull` vor `docker build` ergänzen und in [`anleitungen/fuer-entwickler.md`](../anleitungen/fuer-entwickler.md) dokumentieren. |
 
-**Hinweis:** Roh-Panoramas liegen im Submodule `auftraggeber/material/stationen-360-pano/` (nicht im Image). Export-Skript: `app/scripts/export-pano.mjs` → Kopie nach `app/public/stations/`.
+**Hinweis:** Roh-Panoramas liegen im Archiv-Repo unter `material/stationen-360-pano/` (nicht im Image). Export-Skript: `app/scripts/export-pano.mjs`, sofern das Archiv lokal unter `auftraggeber/` liegt. Die Kopie geht nach `app/public/stations/`.
 
 ---
 

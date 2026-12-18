@@ -43,7 +43,7 @@
 
 ## AVV und Lehrkräfte-Accounts (#263)
 
-Gate 1 für den unterschriebenen Hosting-AVV bleibt erfüllt. Der Wortlaut in [`auftraggeber/verträge/Auftragsverarbeitungsvertrag (AVV 39.GS) .pdf`](../../auftraggeber/verträge/Auftragsverarbeitungsvertrag%20(AVV%2039.GS)%20.pdf) (erzeugt 13.05.2026, Unterschriftszeile leer) deckt Directus-Accounts nicht ab. § 2 schließt Namen und E-Mail-Adressen aus. Der Nachtrag bleibt Blocker vor dem ersten Lehrkräfte-Login ([#263](https://github.com/flxln/schulnavigator/issues/263), [#261](https://github.com/flxln/schulnavigator/issues/261)). Detail: [dsgvo.md](../dsgvo.md).
+Gate 1 für den unterschriebenen Hosting-AVV bleibt erfüllt. Der Wortlaut in [`Auftragsverarbeitungsvertrag (AVV 39.GS).pdf`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/verträge/Auftragsverarbeitungsvertrag%20(AVV%2039.GS)%20.pdf) im Archiv-Repo (erzeugt 13.05.2026, Unterschriftszeile leer) deckt Directus-Accounts nicht ab. § 2 schließt Namen und E-Mail-Adressen aus. Der Nachtrag bleibt Blocker vor dem ersten Lehrkräfte-Login ([#263](https://github.com/flxln/schulnavigator/issues/263), [#261](https://github.com/flxln/schulnavigator/issues/261)). Detail: [dsgvo.md](../dsgvo.md).
 
 ## Rechtsgrundlage
 

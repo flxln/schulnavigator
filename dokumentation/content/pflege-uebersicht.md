@@ -20,10 +20,10 @@ Umfassende Referenz: **wo** und **wie** Inhalte im Schulnavigator hinzugefügt u
 
 | Zone | Pfad | Im Docker-Image? | Rolle |
 |------|------|------------------|-------|
-| **Autorenzone** | `auftraggeber/material/` | Nein | Rohmaterial, Varianten, Transkripte |
+| **Autorenzone** | Archiv-Repo `schulnavigator-auftraggeber`, Pfad `material/` | Nein | Rohmaterial, Varianten, Transkripte |
 | **Laufzeitzone** | `app/data/`, `app/public/`, `app/content/` | Ja | Deploybarer Content |
 
-**Workflow:** Schule liefert Material → Ablage in `auftraggeber/` → nach Freigabe **kopieren** (nicht verlinken) nach `app/` → validieren → commit → deploy.
+**Workflow:** Schule liefert Material, Ablage im Archiv-Repo. Nach Freigabe nach `app/` kopieren, validieren, committen, deployen. Das Archiv ist kein Submodule des Hauptrepos.
 
 Details zum Build-Kontext: [`build-kontext-submodule-regeln.md`](./build-kontext-submodule-regeln.md)
 
@@ -211,7 +211,7 @@ auftraggeber/material/
 └── UI-Vorschläge/          Design-Vorgaben
 ```
 
-Zuordnung Slug ↔ Foto: [`auftraggeber/material/stationen/zuordnung-stationen-bilder.md`](../auftraggeber/material/stationen/zuordnung-stationen-bilder.md)
+Zuordnung Slug ↔ Foto: [`zuordnung-stationen-bilder.md`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/material/stationen/zuordnung-stationen-bilder.md) im Archiv-Repo
 
 ---
 

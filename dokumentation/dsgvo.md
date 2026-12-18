@@ -84,7 +84,7 @@ Details Directus: [directus-auth-konzept.md](./spezifikationen/directus-auth-kon
 
 ### Wortlaut im Repo (geprüft 2026-11-02, #263)
 
-Datei: [`auftraggeber/verträge/Auftragsverarbeitungsvertrag (AVV 39.GS) .pdf`](../auftraggeber/verträge/Auftragsverarbeitungsvertrag%20(AVV%2039.GS)%20.pdf). 3 Seiten, erzeugt am 13.05.2026. Die Unterschriftszeile ist leer. Ein Anhang zu ADR-027 oder GitHub ist nicht enthalten.
+Datei: [`Auftragsverarbeitungsvertrag (AVV 39.GS).pdf`](https://github.com/flxln/schulnavigator-auftraggeber/blob/main/verträge/Auftragsverarbeitungsvertrag%20(AVV%2039.GS)%20.pdf) im Archiv-Repo. 3 Seiten, erzeugt am 13.05.2026. Die Unterschriftszeile ist leer. Ein Anhang zu ADR-027 oder GitHub ist nicht enthalten.
 
 Der Text nennt die App „Besucherkompass“ und den Tag der offenen Tür. § 2 schließt Namen, Geburtsdaten und E-Mail-Adressen aus. § 3 sieht keine Unterauftragnehmer vor und löscht Mediendaten nach der Veranstaltung. Lehrkräfte stehen nur als betroffene Personen von Bild und Ton, nicht als Account-Inhaber.
 

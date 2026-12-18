@@ -99,7 +99,7 @@ app/public/media/klassenzimmer/
 └── texte/grundschule_demo.md
 ```
 
-Rohmaterial liegt in `auftraggeber/material/medien/{slug}/`. Nach Freigabe **kopieren** nach `app/public/` — nicht aus dem Submodule zur Laufzeit laden ([build-kontext-submodule-regeln.md](../dokumentation/build-kontext-submodule-regeln.md)).
+Rohmaterial liegt im Archiv-Repo `schulnavigator-auftraggeber` unter `material/medien/{slug}/`. Nach Freigabe nach `app/public/` kopieren. Zur Laufzeit nicht aus dem Archiv laden ([build-kontext-submodule-regeln.md](../dokumentation/build-kontext-submodule-regeln.md)).
 
 ### Raumbild (Gyro-Panorama)
 
