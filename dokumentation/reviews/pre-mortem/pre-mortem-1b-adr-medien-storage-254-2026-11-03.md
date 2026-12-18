@@ -5,7 +5,7 @@ tags:
   - adr-medien-storage
   - issue-254
 erstellt: 2026-11-03
-ziel-artefakt: dokumentation/planung/checklists/checkliste-#254-adr-medien-storage.md
+ziel-artefakt: dokumentation/planung/archiv/checklists/checkliste-#254-adr-medien-storage.md
 artefakt-typ: checkliste
 issue: "#254"
 modell: glm-5.3

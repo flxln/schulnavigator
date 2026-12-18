@@ -2,15 +2,15 @@
 
 **Stufe:** LIGHT · **Prompt-Variante:** klassisch  
 **Follow-up zu:** #251 (Spike-Bericht)  
-**Triage:** [triage-#252-adr-runtime-datenpfad.md](../triage/triage-%23252-adr-runtime-datenpfad.md) · 2026-11-02  
-**Gehärtet:** nach Pre-Mortem 1b ([pre-mortem-1b-adr-runtime-252-2026-11-02.md](../../reviews/pre-mortem/pre-mortem-1b-adr-runtime-252-2026-11-02.md)), 2026-11-02 · Verifikationsprofil Standard (B=1)
+**Triage:** [triage-#252-adr-runtime-datenpfad.md](../../triage/triage-%23252-adr-runtime-datenpfad.md) · 2026-11-02  
+**Gehärtet:** nach Pre-Mortem 1b ([pre-mortem-1b-adr-runtime-252-2026-11-02.md](../../../reviews/pre-mortem/pre-mortem-1b-adr-runtime-252-2026-11-02.md)), 2026-11-02 · Verifikationsprofil Standard (B=1)
 
 ## Ziel & Akzeptanzkriterien
 
 - Neue ADR unter `dokumentation/adr/` mit der **nächsten freien Nummer** (beim Anlegen per `ls dokumentation/adr/` verifiziert; Stand 2026-11-02: **029**, kann durch #253/#254 auf 030+ rutschen)⁵. Im Folgenden „ADR-NNN“.
 - ADR-NNN entscheidet **Option b (Runtime-Fetch + Data-Cache)**, Status **„entschieden“**. Option **a** und **c** stehen unter „Verworfene Alternativen“; c mit Re-Trigger-Bedingung, kein „b mit c-Option“ als Entscheidungsstatus¹.
-- Jedes der fünf E1-Kriterien ([epic-directus.md](../epics/epic-directus.md#e1--runtime-datenpfad--252)) ist **für Option b** mit Ja/Nein/Abweichung beantwortet. Beleg ist entweder ein Spike-Messwert ([spike-directus-2026-07.md](../../reviews/spike-directus-2026-07.md#phase-5--e1-messungen-latenz-rebuild-dauer-fallback)) oder die Antwort ist ausdrücklich als „nicht gemessen“ markiert. Für a und c werden keine Kriterien-Antworten behauptet, nur der Verwerfungsgrund².
-- Zeile in [`dokumentation/entscheidungen.md`](../../entscheidungen.md) mit der **tatsächlich vergebenen** Nummer (Status „entschieden“, Datum)⁵.
+- Jedes der fünf E1-Kriterien ([epic-directus.md](../../epics/epic-directus.md#e1--runtime-datenpfad--252)) ist **für Option b** mit Ja/Nein/Abweichung beantwortet. Beleg ist entweder ein Spike-Messwert ([spike-directus-2026-07.md](../../../reviews/spike-directus-2026-07.md#phase-5--e1-messungen-latenz-rebuild-dauer-fallback)) oder die Antwort ist ausdrücklich als „nicht gemessen“ markiert. Für a und c werden keine Kriterien-Antworten behauptet, nur der Verwerfungsgrund².
+- Zeile in [`dokumentation/entscheidungen.md`](../../../entscheidungen.md) mit der **tatsächlich vergebenen** Nummer (Status „entschieden“, Datum)⁵.
 - ADR nennt Folgen für #256 und #257 sowie die b-bedingten Folgen für #255, #253 und #259 (siehe Schritt 4c), ohne deren Umsetzung⁴.
 - Kein App-Code geändert (nur Doku).
 
@@ -22,7 +22,7 @@
 | E-2 | Kriterium „Preview für Lehrkräfte“ unter b? | **Abweichung, benannt:** keine Preview-Route im MVP; Lehrkräfte sehen Änderungen live über SWR. Anforderung an #257: On-Demand-Revalidation nach Publish (Directus-Webhook → Revalidate) vorsehen. Draft-Preview-Route ist Follow-up ohne Issue-Nummer, nicht Teil von #252 | 1b L2, Spike Z. 176 |
 | E-3 | Validator-Granulum unter b? | `validateStationsFile` läuft gegen das **gemergte Gesamtdokument** aller Stationen (heute 12), nicht pro Station. Merge-Strategie für mehrere Stationen klärt #256/#257; der Ein-Stations-Workaround des Spikes ist kein Vorbild | 1b L2, Spike Z. 298, 314 |
 | E-4 | Wie wird Option a verworfen? | Über Deploy-Zyklen pro Content-Änderung und fehlende Live-Sicht, **nicht** über „5,5 s vs. 19 s“. Latenz wird als Spanne zitiert (Belegformel unter Implementierungsnotizen) | 1b L3 |
-| E-5 | Wo steht der Service-User-Nachtrag? | Kanonisches Auth-Konzept ist [`spezifikationen/directus-auth-konzept.md`](../../spezifikationen/directus-auth-konzept.md) (beschlossen, Gate 5). ADR-NNN benennt den Nachtrag als Bedingung, Zuständigkeit #255; #252 ändert das Auth-Konzept nicht | 1b L4 |
+| E-5 | Wo steht der Service-User-Nachtrag? | Kanonisches Auth-Konzept ist [`spezifikationen/directus-auth-konzept.md`](../../../spezifikationen/directus-auth-konzept.md) (beschlossen, Gate 5). ADR-NNN benennt den Nachtrag als Bedingung, Zuständigkeit #255; #252 ändert das Auth-Konzept nicht | 1b L4 |
 
 ## Ausführungs-Checkliste
 
@@ -54,7 +54,7 @@
      - Build-Kontext bleibt `app/` (Build-Regeln).
 5. **`entscheidungen.md`:** Tabellenzeile mit tatsächlicher Nummer NNN, Status „entschieden“, Datum. Kein Eingriff in ADR-003; Bezug zu ADR-003 nur als Verweis im ADR-Text.
 6. ~~**03 Implementieren** (Composer)~~ erledigt (Composer, 2026-11-02): ADR-029, Index-Zeile, Verifikation unten.
-7. ~~**04 Post-Mortem**~~ erledigt (Sonnet 4.6, 2026-11-02): [post-mortem-252-2026-11-02.md](../../reviews/post-mortem/post-mortem-252-2026-11-02.md), Go für 5a.
+7. ~~**04 Post-Mortem**~~ erledigt (Sonnet 4.6, 2026-11-02): [post-mortem-252-2026-11-02.md](../../../reviews/post-mortem/post-mortem-252-2026-11-02.md), Go für 5a.
 8. ~~**05a Abschließen**~~ erledigt (2026-11-02): Issue-Datei, `offen.md`, `CLAUDE.md`, GitHub-Body-Sync, Draft-PR.
 
 ## Implementierungsnotizen
@@ -89,13 +89,13 @@
 
 ## Referenzen
 
-- Issue: [#252](https://github.com/flxln/schulnavigator/issues/252) · [issue-252-d04-adr-runtime.md](../issues/issue-252-d04-adr-runtime.md)
-- Epic E1, Council: [council-directus-planung-2026-07-06.md](../../reviews/council-directus-planung-2026-07-06.md)
-- Spike: [spike-directus-2026-07.md](../../reviews/spike-directus-2026-07.md) (Phase 4 Lesepfad, Phase 5 Messungen, Service-User-Empfehlung, Branch-Entscheidung)
-- Pre-Mortem 1b: [pre-mortem-1b-adr-runtime-252-2026-11-02.md](../../reviews/pre-mortem/pre-mortem-1b-adr-runtime-252-2026-11-02.md)
-- Vor-Pre-Mortem Spike (ENV-Scope L4): [pre-mortem-1b-directus-spike-251-2026-07-06.md](../../reviews/pre-mortem/pre-mortem-1b-directus-spike-251-2026-07-06.md)
-- Auth-Konzept (kanonisch): [spezifikationen/directus-auth-konzept.md](../../spezifikationen/directus-auth-konzept.md)
-- Build-Regel: [build-kontext-submodule-regeln.md](../../build-kontext-submodule-regeln.md)
+- Issue: [#252](https://github.com/flxln/schulnavigator/issues/252) · [issue-252-d04-adr-runtime.md](../../issues/issue-252-d04-adr-runtime.md)
+- Epic E1, Council: [council-directus-planung-2026-07-06.md](../../../reviews/council-directus-planung-2026-07-06.md)
+- Spike: [spike-directus-2026-07.md](../../../reviews/spike-directus-2026-07.md) (Phase 4 Lesepfad, Phase 5 Messungen, Service-User-Empfehlung, Branch-Entscheidung)
+- Pre-Mortem 1b: [pre-mortem-1b-adr-runtime-252-2026-11-02.md](../../../reviews/pre-mortem/pre-mortem-1b-adr-runtime-252-2026-11-02.md)
+- Vor-Pre-Mortem Spike (ENV-Scope L4): [pre-mortem-1b-directus-spike-251-2026-07-06.md](../../../reviews/pre-mortem/pre-mortem-1b-directus-spike-251-2026-07-06.md)
+- Auth-Konzept (kanonisch): [spezifikationen/directus-auth-konzept.md](../../../spezifikationen/directus-auth-konzept.md)
+- Build-Regel: [build-kontext-submodule-regeln.md](../../../build-kontext-submodule-regeln.md)
 
 ## Nicht in Scope
 

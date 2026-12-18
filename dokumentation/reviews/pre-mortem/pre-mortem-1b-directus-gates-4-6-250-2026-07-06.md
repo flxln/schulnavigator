@@ -6,7 +6,7 @@ tags:
   - gates-4-6
   - issue-250
 erstellt: 2026-07-06
-ziel-artefakt: dokumentation/planung/plans/checkliste-250-directus-gates-4-6.md
+ziel-artefakt: dokumentation/planung/archiv/checklists/checkliste-250-directus-gates-4-6.md
 artefakt-typ: checkliste
 issue: "#250"
 modell: gemini-3.5-flash
@@ -16,7 +16,7 @@ gegenstück: keiner
 
 # Pre-Mortem 01b — Directus Gates 4–6 formal abschließen #250 (Logik & Spec-Konsistenz)
 
-**Geprüft:** Kurz-Checkliste [`checkliste-250-directus-gates-4-6.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/plans/checkliste-250-directus-gates-4-6.md) gegen die referenzierten Quellen: Spezifikation [`directus-auth-konzept.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/spezifikationen/directus-auth-konzept.md), [`epic-directus.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/epics/epic-directus.md), [`epic-directus-issues.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/epics/epic-directus-issues.md), das Datenschutzkonzept [`dsgvo.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/dsgvo.md) sowie die Implementierung [`datenschutz.ts`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/app/content/legal/datenschutz.ts).
+**Geprüft:** Kurz-Checkliste [`checkliste-250-directus-gates-4-6.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/archiv/checklists/checkliste-250-directus-gates-4-6.md) gegen die referenzierten Quellen: Spezifikation [`directus-auth-konzept.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/spezifikationen/directus-auth-konzept.md), [`epic-directus.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/epics/epic-directus.md), [`epic-directus-issues.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/planung/epics/epic-directus-issues.md), das Datenschutzkonzept [`dsgvo.md`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/dokumentation/dsgvo.md) sowie die Implementierung [`datenschutz.ts`](file:///Users/felixlein/Projekte/App-Ideen/2_in-arbeit/schulnavigator/app/content/legal/datenschutz.ts).
 
 **Gesamturteil:** Die formale Konsolidierung der Gates ist überfällig und die Checkliste räumt mit den widersprüchlichen Gate-Ständen im Repo gut auf. Es gibt jedoch vier konkrete logische Schwachstellen: Ein **zirkulärer Abhängigkeitskonflikt (F1)** betrifft die Finalisierung der Datenschutzerklärung (DSE) direkt beim ersten Login. Eine **Lücke in der Folgeaktivität (F2)** lässt den VVT-Eintrag nach dem Deploy dauerhaft unvollständig. Ein **Compliance-Risiko (F3)** betrifft das Übergehen des AVV-Hard-Gates, falls die Prüfung ein negatives Ergebnis liefert. Und ein **Dokumentationsdrift (F4)** führt zu unvollständigen Updates der Epic-Gate-Tabelle.
 

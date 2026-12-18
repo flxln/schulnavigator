@@ -29,7 +29,7 @@ ADR-030 (nächste freie Nummer beim Anlegen prüfen) festlegen: Migrationsstrate
 
 - Epic-Parent: #47
 - Spezifikation: `dokumentation/planung/epics/epic-directus.md` (E2)
-- Checkliste: [`checkliste-#253-adr-migration-freeze.md`](../checklists/checkliste-%23253-adr-migration-freeze.md)
+- Checkliste: [`checkliste-#253-adr-migration-freeze.md`](../archiv/checklists/checkliste-%23253-adr-migration-freeze.md)
 - Triage: [`triage-#253-adr-migrationsstrategie.md`](../triage/triage-%23253-adr-migrationsstrategie.md)
 - Pre-Mortem: [`pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md`](../../reviews/pre-mortem/pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md)
 - Post-Mortem: [`post-mortem-253-2026-11-02.md`](../../reviews/post-mortem/post-mortem-253-2026-11-02.md)

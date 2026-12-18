@@ -27,7 +27,7 @@ ADR-029 festlegen: Runtime-Fetch + Data-Cache (Option b) für Directus-Content; 
 
 - Epic-Parent: #47
 - Spezifikation: `dokumentation/planung/epics/epic-directus.md` (E1)
-- Checkliste: [`checkliste-#252-adr-runtime-datenpfad.md`](../checklists/checkliste-%23252-adr-runtime-datenpfad.md)
+- Checkliste: [`checkliste-#252-adr-runtime-datenpfad.md`](../archiv/checklists/checkliste-%23252-adr-runtime-datenpfad.md)
 - Post-Mortem: [`post-mortem-252-2026-11-02.md`](../../reviews/post-mortem/post-mortem-252-2026-11-02.md)
 - Ergebnis: [ADR-029](../../adr/029-runtime-datenpfad-directus.md)
 - Gates: `dokumentation/spezifikationen/directus-auth-konzept.md`

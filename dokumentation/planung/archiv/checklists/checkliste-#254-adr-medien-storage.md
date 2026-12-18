@@ -1,17 +1,17 @@
 # Kurz-Checkliste: Issue #254 — ADR Medien-Storage (Gate-kompatibel)
 
 **Stufe:** LIGHT · **Prompt-Variante:** klassisch  
-**Follow-up zu:** #251 (Spike Phase 6) · **Triage:** [triage-#254-adr-medien-storage.md](../triage/triage-%23254-adr-medien-storage.md) · 2026-11-03  
-**Gehärtet nach Pre-Mortem 1b (2026-11-03):** [pre-mortem-1b-adr-medien-storage-254-2026-11-03.md](../../reviews/pre-mortem/pre-mortem-1b-adr-medien-storage-254-2026-11-03.md), Funde L1–L5 eingearbeitet
+**Follow-up zu:** #251 (Spike Phase 6) · **Triage:** [triage-#254-adr-medien-storage.md](../../triage/triage-%23254-adr-medien-storage.md) · 2026-11-03  
+**Gehärtet nach Pre-Mortem 1b (2026-11-03):** [pre-mortem-1b-adr-medien-storage-254-2026-11-03.md](../../../reviews/pre-mortem/pre-mortem-1b-adr-medien-storage-254-2026-11-03.md), Funde L1–L5 eingearbeitet
 
 ## Ziel & Akzeptanzkriterien
 
 - Neue ADR unter `dokumentation/adr/` mit **031** (`ls dokumentation/adr/`, höchste Nummer +1; Stand Triage: 030 auf `main`).
 - ADR-031 entscheidet **Variante b-Proxy** (Directus-Assets hinter Cookie-gated App-Route, koexistierend mit Bahn B), Status **„entschieden“**; verworfen: a als alleinige Lösung, b-direkt, c, je mit Kurzgrund nach Vorgabe V3.¹ ⁵
-- **Fünf E3-Kriterien** ([Epic E3](../epics/epic-directus.md#e3--medien-storage--254)) für b-Proxy: Ja/Nein/Abweichung + Beleg + zuständiges Folge-Issue (Vorgabe V2).⁴
+- **Fünf E3-Kriterien** ([Epic E3](../../epics/epic-directus.md#e3--medien-storage--254)) für b-Proxy: Ja/Nein/Abweichung + Beleg + zuständiges Folge-Issue (Vorgabe V2).⁴
 - **Scope-Frage Lehrkräfte-Upload** beantwortet (Felix, 2026-11-03: **Lehrkräfte laden im Pilot Medien hoch**). Die Antwort ist die Eingabe der Optionswahl, nicht ihr Anhang; im ADR mit Re-Trigger formuliert (Vorgabe V1).¹
 - **Pfad-Vertrag** für `quelle` (zwei zulässige Formen) und **D-7-Klarstellung** zu ADR-030 stehen im ADR (Vorgaben V4, V5).² ³
-- Zeile in [`dokumentation/entscheidungen.md`](../../entscheidungen.md); Konsequenzen je Folge-Issue benannt: **#255, #256, #257, #258, #259, #260, #262, #263**, ohne deren Umsetzung.⁴
+- Zeile in [`dokumentation/entscheidungen.md`](../../../entscheidungen.md); Konsequenzen je Folge-Issue benannt: **#255, #256, #257, #258, #259, #260, #262, #263**, ohne deren Umsetzung.⁴
 - Kein App-Code geändert.
 
 ## Ausführungs-Checkliste
@@ -94,9 +94,9 @@ Klarstellungssatz, kein Widerspruch zu ADR-030: „Das Dual-Write-Verbot (D-7) b
 
 ## Referenzen
 
-- [#254](https://github.com/flxln/schulnavigator/issues/254) · Epic E3 · [spike-directus-2026-07.md](../../reviews/spike-directus-2026-07.md#phase-6--e3-medien-gate-befund)
-- [ADR-027](../../adr/027-schuelermedien-nicht-in-git.md) · [ADR-029](../../adr/029-runtime-datenpfad-directus.md) · [ADR-030](../../adr/030-migrationsstrategie-content-freeze.md)
-- Vorlage Issue/Checkliste: [#252](../issues/issue-252-d04-adr-runtime.md)
+- [#254](https://github.com/flxln/schulnavigator/issues/254) · Epic E3 · [spike-directus-2026-07.md](../../../reviews/spike-directus-2026-07.md#phase-6--e3-medien-gate-befund)
+- [ADR-027](../../../adr/027-schuelermedien-nicht-in-git.md) · [ADR-029](../../../adr/029-runtime-datenpfad-directus.md) · [ADR-030](../../../adr/030-migrationsstrategie-content-freeze.md)
+- Vorlage Issue/Checkliste: [#252](../../issues/issue-252-d04-adr-runtime.md)
 
 ## Nicht in Scope
 

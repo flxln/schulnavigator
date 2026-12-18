@@ -5,7 +5,7 @@ tags:
   - adr-runtime
   - issue-252
 erstellt: 2026-11-02
-ziel-artefakt: dokumentation/planung/checklists/checkliste-#252-adr-runtime-datenpfad.md
+ziel-artefakt: dokumentation/planung/archiv/checklists/checkliste-#252-adr-runtime-datenpfad.md
 artefakt-typ: checkliste
 issue: "#252"
 modell: glm-5.3

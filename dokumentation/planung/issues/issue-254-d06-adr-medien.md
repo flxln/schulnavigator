@@ -29,7 +29,7 @@ ADR-031 festlegen: Medien-Storage für den Directus-Piloten (E3), kompatibel zum
 
 - Epic-Parent: #47
 - Spezifikation: `dokumentation/planung/epics/epic-directus.md` (E3)
-- Checkliste: [`checkliste-#254-adr-medien-storage.md`](../checklists/checkliste-%23254-adr-medien-storage.md)
+- Checkliste: [`checkliste-#254-adr-medien-storage.md`](../archiv/checklists/checkliste-%23254-adr-medien-storage.md)
 - Triage: [`triage-#254-adr-medien-storage.md`](../triage/triage-%23254-adr-medien-storage.md)
 - Pre-Mortem: [`pre-mortem-1b-adr-medien-storage-254-2026-11-03.md`](../../reviews/pre-mortem/pre-mortem-1b-adr-medien-storage-254-2026-11-03.md)
 - Post-Mortem: [`post-mortem-254-2026-11-03.md`](../../reviews/post-mortem/post-mortem-254-2026-11-03.md)

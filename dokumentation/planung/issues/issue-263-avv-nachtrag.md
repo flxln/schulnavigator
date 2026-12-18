@@ -3,7 +3,7 @@
 ## Kontext
 
 - Epic-Parent: #47
-- Ausgelöst durch Gate-Prüfung in #250 (Schritt 6 der Kurz-Checkliste, `dokumentation/planung/plans/checkliste-250-directus-gates-4-6.md`)
+- Ausgelöst durch Gate-Prüfung in #250 (Schritt 6 der Kurz-Checkliste, `dokumentation/planung/archiv/checklists/checkliste-250-directus-gates-4-6.md`)
 - Auth-Konzept: `dokumentation/spezifikationen/directus-auth-konzept.md` (Gate 1: AVV #43)
 
 ## Befund (2026-07-06)

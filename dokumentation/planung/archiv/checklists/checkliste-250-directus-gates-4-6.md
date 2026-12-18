@@ -1,7 +1,7 @@
 # Kurz-Checkliste: Issue #250 — Gates 4–6 formal abschließen (Auth-Konzept beschließen, VVT/DSE finalisieren)
 
 **Stufe:** LIGHT · **Pipeline:** klassisch
-**Follow-up zu:** Epic #47, Council [council-directus-planung-2026-07-06.md](../reviews/council-directus-planung-2026-07-06.md)
+**Follow-up zu:** Epic #47, Council [council-directus-planung-2026-07-06.md](../../../reviews/council-directus-planung-2026-07-06.md)
 **Triage:** 2026-07-06, Score A1 B2 C1 D1 = 5/8, LIGHT + Härtung (B=2)
 **Gehärtet:** 2026-07-06 nach Pre-Mortem 1b (Logik & Spec) — siehe Änderungslog und Fußnoten ¹²³⁴.
 
@@ -40,11 +40,11 @@
 ## Referenzen
 
 - Issue [#250](https://github.com/flxln/schulnavigator/issues/250) · Epic [#47](https://github.com/flxln/schulnavigator/issues/47)
-- [directus-auth-konzept.md](../spezifikationen/directus-auth-konzept.md)
-- [epic-directus.md](./epics/epic-directus.md) (Gate-Status-Tabelle, Zeilen 63–75)
-- [epic-directus-issues.md](./epics/epic-directus-issues.md) (Issue-Body #250, Zeilen 45–61; #255, Zeilen 128–140; #261, Zeilen 227–240)
-- [dsgvo.md](../dsgvo.md) (VVT-Kurzfassung, Offene Punkte)
-- [council-directus-planung-2026-07-06.md](../reviews/council-directus-planung-2026-07-06.md)
+- [directus-auth-konzept.md](../../../spezifikationen/directus-auth-konzept.md)
+- [epic-directus.md](../../epics/epic-directus.md) (Gate-Status-Tabelle, Zeilen 63–75)
+- [epic-directus-issues.md](../../epics/epic-directus-issues.md) (Issue-Body #250, Zeilen 45–61; #255, Zeilen 128–140; #261, Zeilen 227–240)
+- [dsgvo.md](../../../dsgvo.md) (VVT-Kurzfassung, Offene Punkte)
+- [council-directus-planung-2026-07-06.md](../../../reviews/council-directus-planung-2026-07-06.md)
 
 ## Nicht in Scope
 

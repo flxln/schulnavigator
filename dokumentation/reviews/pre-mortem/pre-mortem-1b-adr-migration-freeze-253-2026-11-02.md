@@ -5,7 +5,7 @@ tags:
   - adr-migration-freeze
   - issue-253
 erstellt: 2026-11-02
-ziel-artefakt: dokumentation/planung/checklists/checkliste-#253-adr-migration-freeze.md
+ziel-artefakt: dokumentation/planung/archiv/checklists/checkliste-#253-adr-migration-freeze.md
 artefakt-typ: checkliste
 issue: "#253"
 modell: glm-5.3

@@ -2,21 +2,21 @@
 
 **Stufe:** LIGHT · **Prompt-Variante:** klassisch  
 **Follow-up zu:** #251 (Spike), #252 (ADR-029 Runtime-Datenpfad)  
-**Triage:** [triage-#253-adr-migrationsstrategie.md](../triage/triage-%23253-adr-migrationsstrategie.md) · 2026-11-02  
+**Triage:** [triage-#253-adr-migrationsstrategie.md](../../triage/triage-%23253-adr-migrationsstrategie.md) · 2026-11-02  
 **Verifikationsprofil:** Standard (B=1)  
-**Gehärtet:** nach Pre-Mortem 1b ([pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md](../../reviews/pre-mortem/pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md)), 2026-11-02, Opus 5.5 / ◆. 01a entfällt (LIGHT).
+**Gehärtet:** nach Pre-Mortem 1b ([pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md](../../../reviews/pre-mortem/pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md)), 2026-11-02, Opus 5.5 / ◆. 01a entfällt (LIGHT).
 
 ## Ziel & Akzeptanzkriterien
 
 - Neue ADR unter `dokumentation/adr/` mit **nächster freier Nummer** (beim Anlegen `ls dokumentation/adr/`; Stand 2026-11-02: **030**, #254 kann auf 031+ rutschen).
-- ADR beantwortet die vier E2-Fragen aus [epic-directus.md](../epics/epic-directus.md#e2--migrationsstrategie-json--directus-content-freeze--253) mit den Entscheidungen D-1 bis D-9 unten. Kein eigenes Abwägen im ADR-Text, keine neuen Varianten.
+- ADR beantwortet die vier E2-Fragen aus [epic-directus.md](../../epics/epic-directus.md#e2--migrationsstrategie-json--directus-content-freeze--253) mit den Entscheidungen D-1 bis D-9 unten. Kein eigenes Abwägen im ADR-Text, keine neuen Varianten.
 - **SoT-Wechsel** ist als Übergangsregime formuliert: SoT pro Slug während des Piloten, „global“ nur als Endzustand nach einer Big-Bang-Entscheidung außerhalb dieses Epics. Merge-Konsumstelle und Konfliktregel stehen im ADR (D-1 bis D-3)².
 - **Freeze-Regeln** sind für #259 mechanisch anwendbar: Beginn (Freeze-Basis-Commit), betroffene Slugs (Pilot-Liste), Dauer, Commit-Klassen „redaktionell“ und „technisch“ mit Owner, Prüfbefehl (D-4, D-5)¹.
 - **Fallback-Drift** ist als bewusste Konsequenz ausgesprochen: Fallback-JSON eines Pilot-Slugs bleibt auf dem Freeze-Stand bis zum Pilot-Review, kein Rück-Export im Piloten (D-6)¹³.
 - **MPZ Studio:** Dual-Write-Verbot pro Pilot-Slug; Studio ist kein Rück-Export-Werkzeug (D-7)³.
 - **Kanonische Slugs:** drei Teilaussagen (unveränderlich, keine Neuanlage, keine Löschung) plus Erzwingung bis #256 per Prozess (D-9)⁴.
-- Konsistenz mit [ADR-029](../../adr/029-runtime-datenpfad-directus.md) (Directus als SoT, c-Re-Trigger/Git-Satz Z. 40, Build JSON-only Z. 45), [ADR-028](../../adr/028-main-und-release-39-gs.md) (`main` / `release/39-gs`), [ADR-022](../../adr/022-mpz-studio-internes-ingest-tool.md) (Studio dev-only, befristet). Diese drei ADRs werden **nicht** geändert.
-- Eintrag in [`dokumentation/entscheidungen.md`](../../entscheidungen.md); Folgen für **#255, #256, #257, #259, #261, #262** benannt, ohne deren Umsetzung².
+- Konsistenz mit [ADR-029](../../../adr/029-runtime-datenpfad-directus.md) (Directus als SoT, c-Re-Trigger/Git-Satz Z. 40, Build JSON-only Z. 45), [ADR-028](../../../adr/028-main-und-release-39-gs.md) (`main` / `release/39-gs`), [ADR-022](../../../adr/022-mpz-studio-internes-ingest-tool.md) (Studio dev-only, befristet). Diese drei ADRs werden **nicht** geändert.
+- Eintrag in [`dokumentation/entscheidungen.md`](../../../entscheidungen.md); Folgen für **#255, #256, #257, #259, #261, #262** benannt, ohne deren Umsetzung².
 - Kein App-Code geändert.
 
 ## Entscheidungen aus der Härtung
@@ -25,7 +25,7 @@ Vorgaben für den ADR-Text (Schritt 03). Spalte „Fund“ verweist auf das Pre-
 
 | # | Frage | Entscheidung | Fund |
 |---|---|---|---|
-| D-1 | SoT global oder pro Raum? | **Pro Slug im Übergang.** Directus ist SoT genau für die Slugs der **Pilot-Liste** (max. 2 Slugs aus der kanonischen Liste, #259 legt sie vor Freeze-Beginn fest). Alle anderen Slugs bleiben JSON-SoT. „Global“ ist Endzustand und braucht eine eigene Entscheidung nach dem Pilot-Review (#261); Big-Bang ist laut Epic draußen. Die Pilot-Liste ist **explizit und versioniert im Repo unter `app/`** (Datei und Format legt #257 fest), nicht implizit „was in Directus steht“ und nicht nur als Env-Variable, damit Freeze-Prüfung und Fallback aus Git nachvollziehbar sind. #259 vermerkt jeden Pilot-Slug zusätzlich in [verzeichnisstruktur.md](../../content/verzeichnisstruktur.md): „SoT Directus seit <Datum>, Freeze-Basis <Commit>“. | L2 |
+| D-1 | SoT global oder pro Raum? | **Pro Slug im Übergang.** Directus ist SoT genau für die Slugs der **Pilot-Liste** (max. 2 Slugs aus der kanonischen Liste, #259 legt sie vor Freeze-Beginn fest). Alle anderen Slugs bleiben JSON-SoT. „Global“ ist Endzustand und braucht eine eigene Entscheidung nach dem Pilot-Review (#261); Big-Bang ist laut Epic draußen. Die Pilot-Liste ist **explizit und versioniert im Repo unter `app/`** (Datei und Format legt #257 fest), nicht implizit „was in Directus steht“ und nicht nur als Env-Variable, damit Freeze-Prüfung und Fallback aus Git nachvollziehbar sind. #259 vermerkt jeden Pilot-Slug zusätzlich in [verzeichnisstruktur.md](../../../content/verzeichnisstruktur.md): „SoT Directus seit <Datum>, Freeze-Basis <Commit>“. | L2 |
 | D-2 | Merge-Vertrag (Konsumstelle für #257) | Konsumstelle ist `stations.ts` (#257). Gesamtdokument = `stations.json` aus dem Image; für jeden Slug der Pilot-Liste ersetzt der Directus-Eintrag den JSON-Eintrag. Directus-Einträge mit Slugs **außerhalb** der Pilot-Liste werden ignoriert. Fehlt ein Pilot-Slug in Directus oder ist Directus nicht erreichbar, gilt der eingefrorene JSON-Eintrag (wie ADR-029-Fallback), nie 404. Validator läuft auf dem gemergten Gesamtdokument (ADR-029 Z. 25). | L2, L4 |
 | D-3 | Konfliktregel bei Doppelbearbeitung | Für Pilot-Slugs gewinnt **immer Directus**. Eine JSON-Änderung an einem Pilot-Slug nach Freeze-Beginn wird per Revert zurückgenommen, nicht nach Directus übertragen. Erkennung: Prüfbefehl aus D-5 vor jedem Verschieben von `release/39-gs`. | L2 |
 | D-4 | Freeze ja/nein, wann, wie lang | **Kein globaler Freeze.** Freeze gilt pro Pilot-Slug. **Beginn:** Migrationsstart in #259, festgehalten als **Freeze-Basis** = Commit auf `main`, aus dem #259 den Slug exportiert (Quelle `main`, nicht `kunde/39-gs`; Epic-Ist-Stand #264, ADR-028). **Dauer:** unbefristet, weil der SoT-Wechsel einseitig ist. Endet nur bei Rückabwicklung (D-8). Nicht-Pilot-Slugs: keine Einschränkung, Pflege wie heute. | L1 |
@@ -37,7 +37,7 @@ Vorgaben für den ADR-Text (Schritt 03). Spalte „Fund“ verweist auf das Pre-
 
 ## Ausführungs-Checkliste
 
-1. ~~**01b Pre-Mortem**~~ erledigt (GLM 5.3 / ‡ Cline, 2026-11-02): [pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md](../../reviews/pre-mortem/pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md), vier Funde L1 bis L4.
+1. ~~**01b Pre-Mortem**~~ erledigt (GLM 5.3 / ‡ Cline, 2026-11-02): [pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md](../../../reviews/pre-mortem/pre-mortem-1b-adr-migration-freeze-253-2026-11-02.md), vier Funde L1 bis L4.
 2. ~~**02 Plan härten**~~ erledigt (Opus 5.5 / ◆, 2026-11-02): Entscheidungstabelle D-1 bis D-9, AC und Verifikation angepasst; kein `.cursor/plans/`.
 3. ~~**Issue-Datei:** Frontmatter, Ziel, Akzeptanzkriterien, Checklisten-Link~~ in Schritt 0 erledigt⁵. ~~In 03 nachziehen: AC-Zeile „Folgen für #255, #259, #262“ um **#256, #257, #261** ergänzen²~~ erledigt (2026-11-02, 03).
 4. ~~**Vor 03 aufräumen:** `dokumentation/planung/issues/Untitled` (untracked, Inhalt nur `/clear`) löschen, damit es nicht in den 5a-Sammelcommit gerät⁵~~ erledigt (2026-11-02, 03).
@@ -45,7 +45,7 @@ Vorgaben für den ADR-Text (Schritt 03). Spalte „Fund“ verweist auf das Pre-
 6. ~~**ADR-Inhalt:**~~ D-1 bis D-9 in vier Blöcken, verworfene Alternativen, Konsequenzen 6c (2026-11-02, 03).
 7. ~~**`entscheidungen.md`:**~~ Zeile ADR-030 (2026-11-02, 03).
 8. ~~**03 Implementieren**~~ erledigt (Composer, 2026-11-02); Verifikation unten.
-9. ~~**04 Post-Mortem** kompakt~~ erledigt (2026-11-02, [post-mortem-253-2026-11-02.md](../../reviews/post-mortem/post-mortem-253-2026-11-02.md), Go für 05a) · ~~**05a Abschließen**~~ erledigt (2026-11-02, 5a).
+9. ~~**04 Post-Mortem** kompakt~~ erledigt (2026-11-02, [post-mortem-253-2026-11-02.md](../../../reviews/post-mortem/post-mortem-253-2026-11-02.md), Go für 05a) · ~~**05a Abschließen**~~ erledigt (2026-11-02, 5a).
 
 ## Implementierungsnotizen
 
@@ -91,8 +91,8 @@ Vorgaben für den ADR-Text (Schritt 03). Spalte „Fund“ verweist auf das Pre-
 
 ## Referenzen
 
-- Issue [#253](https://github.com/flxln/schulnavigator/issues/253) · Epic E2 · Council [2026-07-06](../../reviews/council-directus-planung-2026-07-06.md) (Content-Freeze-Lücke)
-- ADR-029 [#252](../checklists/checkliste-%23252-adr-runtime-datenpfad.md) · Spike [spike-directus-2026-07.md](../../reviews/spike-directus-2026-07.md)
+- Issue [#253](https://github.com/flxln/schulnavigator/issues/253) · Epic E2 · Council [2026-07-06](../../../reviews/council-directus-planung-2026-07-06.md) (Content-Freeze-Lücke)
+- ADR-029 [#252](checkliste-%23252-adr-runtime-datenpfad.md) · Spike [spike-directus-2026-07.md](../../../reviews/spike-directus-2026-07.md)
 - #259 Pilot · #262 MPZ Studio Read-only/Warnung
 
 ## Nicht in Scope
