@@ -67,9 +67,9 @@ Draft-Dateien: `/tmp/` oder `dokumentation/planung/.draft-*` (nicht committen).
 
 ## Staging (zusätzlich)
 
-Stagen: `dokumentation/`, `anleitungen/`, `CLAUDE.md`, `.cursor/skills/`, App-Code unter `app/`.
+Stagen: nur Dateien dieses Schritts, auch wenn sie unter `dokumentation/`, `anleitungen/`, `CLAUDE.md`, `.cursor/skills/` oder `app/` liegen.
 
-Nicht stagen: `app/.env.local`, `.draft-*`, `.cursor/debug-*.log`.
+Nicht stagen: alles andere im Arbeitsbaum, dazu `app/.env.local`, `.draft-*`, `.cursor/debug-*.log`. Den übrigen Baum bringt `/workspace-aufraeumen` auf `main`.
 
 ## Referenzen
 
