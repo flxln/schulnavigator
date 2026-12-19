@@ -38,7 +38,8 @@ Jede wichtige Entscheidung wird als eigenständiger ADR (Architecture Decision R
 | [030](./adr/030-migrationsstrategie-content-freeze.md) | Migrationsstrategie JSON ↔ Directus und Content-Freeze (Pilot-Liste, Merge, Commit-Klassen) | ersetzt durch ADR-032 (Directus-Teil) | 2026-11-02 |
 | [031](./adr/031-medien-storage-directus-proxy.md) | Medien-Storage: Directus-Uploads hinter Cookie-gated App-Proxy (b-Proxy); koexistierend mit Bahn B | ersetzt durch ADR-032 (Directus-Teil) | 2026-11-03 |
 | [032](./adr/032-mpz-studio-produktions-admin.md) | MPZ Studio als schmales Produktions-Admin statt Directus: Konten pro Person, Content-Volume, Lesen zur Request-Zeit, Medien hinter dem Cookie; CMS-Umfang ausgeschlossen | entschieden | 2026-11-03 |
-| [033](./adr/033-demo-instanz-schulnavigator-mpz-schule.md) | `schulnavigator.mpz.schule` als Demo- und Testinstanz (Branch `main`, nur synthetische Daten, eigene Volumes und Tokens); Host-Pfade der Schule nur an der GS39-Application | entschieden | 2026-11-03 |
+| [033](./adr/033-demo-instanz-schulnavigator-mpz-schule.md) | `schulnavigator.mpz.schule` als Demo- und Testinstanz (Branch `main`, nur synthetische Daten, eigene Volumes); Host-Pfade der Schule nur an der GS39-Application. Zugang ergänzt durch ADR-034 | entschieden | 2026-11-03 |
+| [034](./adr/034-demo-ohne-eintritts-qr.md) | Demo ohne Eintritts-QR: `SN_ACCESS_MODE=open` auf `schulnavigator.mpz.schule`; Schule bleibt `gated` | entschieden | 2026-12-19 |
 
 ## Konventionen
 

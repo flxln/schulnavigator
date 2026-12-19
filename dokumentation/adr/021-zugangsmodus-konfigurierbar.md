@@ -73,7 +73,7 @@ Neue Umgebungsvariable `SN_ACCESS_MODE` mit zwei Werten:
 
 1. **Default-Hub-Modus in `open`:** `heft` (voller Hub, alle Stationen klickbar).
 2. **Format `SN_ACCESS_TOKENS`:** JSON-Array `{ token, mode, expiresAt }`.
-3. **Pilot (`schulnavigator.mpz.schule`):** bleibt `gated` (unverändert). `open` wird erst pro künftigem Einbettungs-Deployment aktiviert.
+3. **Pilot (`schulnavigator.mpz.schule`):** bleibt `gated` (unverändert). `open` wird erst pro künftigem Einbettungs-Deployment aktiviert. Nachtrag 2026-12-19: Der Pilot ist `39-gs.mpz.schule` und bleibt `gated`. Die Demo `schulnavigator.mpz.schule` läuft `open` ([ADR-034](./034-demo-ohne-eintritts-qr.md)).
 
 ### Nachtrag 2026-06-27 — Post-Fest GS39: Hub-Modus aus Code (`kunde/39-gs`)
 

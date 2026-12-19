@@ -1,7 +1,7 @@
 # ADR-033: schulnavigator.mpz.schule als Demo- und Testinstanz
 
 **Datum:** 2026-11-03
-**Status:** entschieden
+**Status:** entschieden; Zugang in Punkt 4 ergänzt durch [ADR-034](./034-demo-ohne-eintritts-qr.md) (Demo `open`, 2026-12-19)
 **Issue:** [#281](https://github.com/flxln/schulnavigator/issues/281) · Folge [#282](https://github.com/flxln/schulnavigator/issues/282)
 **Entscheider:** Felix, 3. November 2026 (zuerst in der Triage zu #255)
 **Ersetzt:** [ADR-028](./028-main-und-release-39-gs.md) Punkt 4; vermerkt Punkt 5 als erledigt

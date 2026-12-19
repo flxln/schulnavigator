@@ -290,7 +290,7 @@ PORT=3007 HOSTNAME=127.0.0.1 node server.js
 
 ## Deployment (Überblick)
 
-Produktion: Multi-Stage-Image wie in [`app/Dockerfile`](../app/Dockerfile), Health-Check `GET /api/health`. Ziel-Hosting: **MPZ-VPS (IONOS) / Coolify** ([ADR-001](../dokumentation/adr/001-hosting-coolify.md)). **GS39-Live (Branch `release/39-gs`, Auto-Deploy aus):** **`https://39-gs.mpz.schule`**. **Demo:** **`https://schulnavigator.mpz.schule`** (Application `q1a8t4zswynvgutbw9og5l7n`, Branch `main`, Auto-Deploy aus, Build- und Laufzeit-`SN_INSTANCE=demo`, `SN_ACCESS_MODE` nicht setzen (gated, nie `open`), `SN_ACCESS_TOKENS` als Positivliste nur mit Demo-Token aus dem Passwortmanager, `mode: heft`, `expiresAt: 2099-12-31`, keine Host-Volumes `/data/schulnavigator/*`, nur synthetischer Seed, [ADR-033](../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md)). Redeploy der Demo am 19. Dezember 2026 von `main` (`14c66476d17def0b3ba9f22ec4c14f0d2a1b128c`): `/api/health` 200; `/qr/manifest.json` 404 ohne Schul-URL und ohne Token-Präfixe; `/stations/klassenzimmer.jpg` 200 mit 158998 Bytes; `/raum/klassenzimmer` ohne Cookie 307 nach `/eintritt`. Coolify-Application `q1a8t4zswynvgutbw9og5l7n`: Branch `main`, Auto-Deploy aus, keine Mounts `/data/schulnavigator/*`, `SN_INSTANCE=demo`, Access-Tokens sind Demo-Tokens ohne Schul-Tokens. GS39 `/api/health` 200 nur gelesen.
+Produktion: Multi-Stage-Image wie in [`app/Dockerfile`](../app/Dockerfile), Health-Check `GET /api/health`. Ziel-Hosting: **MPZ-VPS (IONOS) / Coolify** ([ADR-001](../dokumentation/adr/001-hosting-coolify.md)). **GS39-Live (Branch `release/39-gs`, Auto-Deploy aus):** **`https://39-gs.mpz.schule`**. **Demo:** **`https://schulnavigator.mpz.schule`** (Application `q1a8t4zswynvgutbw9og5l7n`, Branch `main`, Auto-Deploy aus, Build- und Laufzeit-`SN_INSTANCE=demo`, `SN_ACCESS_MODE=open`, keine Host-Volumes `/data/schulnavigator/*`, nur synthetischer Seed, [ADR-033](../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md), [ADR-034](../dokumentation/adr/034-demo-ohne-eintritts-qr.md)). Ohne Cookie sind Hub, Räume und synthetische Medien erreichbar. `SN_ACCESS_TOKENS` darf stehen bleiben, wird bei `open` aber nicht geprüft. Redeploy der Demo am 19. Dezember 2026 von `main` (`14c66476d17def0b3ba9f22ec4c14f0d2a1b128c`): `/api/health` 200; `/qr/manifest.json` 404 ohne Schul-URL und ohne Token-Präfixe; `/stations/klassenzimmer.jpg` 200 mit 158998 Bytes. Coolify-Application `q1a8t4zswynvgutbw9og5l7n`: Branch `main`, Auto-Deploy aus, keine Mounts `/data/schulnavigator/*`, `SN_INSTANCE=demo`. GS39 `/api/health` 200 nur gelesen.
 
 Die App setzt **`robots.txt`** (`Disallow: /`) und **`noindex`** im Root-Layout (Phase 1, Issue #16), damit die Subdomain nicht in Suchmaschinen indexiert wird.
 
@@ -615,7 +615,7 @@ docker exec -u nextjs <container_id> test -r /app/public/media && echo OK
 
 | Variable | Default | Bedeutung |
 |----------|---------|-----------|
-| `SN_ACCESS_MODE` | `gated` | `gated` = Entry-Token + Middleware wie bisher; `open` = alle App-Routen ohne Token |
+| `SN_ACCESS_MODE` | `gated` | `gated` = Entry-Token + Middleware wie bisher; `open` = alle App-Routen ohne Token. Demo: `open`. Schule: `gated`. |
 | `SN_ACCESS_TOKENS` | — (Dev: Fallback in Code) | JSON-Array: `[{ "token", "mode": "fest"\|"heft", "expiresAt": "YYYY-MM-DD" }]` — **Runtime-Secret in Coolify**, nicht im Docker-Build |
 | `SN_EMBED_ANCESTORS` | leer → kein Framing | Kommagetrennte `https://`-Origins für CSP `frame-ancestors` |
 
@@ -626,6 +626,8 @@ docker exec -u nextjs <container_id> test -r /app/public/media && echo OK
 1. `SN_ACCESS_TOKENS` in Coolify Prod **und** Dev setzen (gleiche Werte wie gedruckte Entry-QRs).
 2. Code deployen — Container startet nur, wenn Runtime-Validierung (`scripts/validate-runtime.mjs`) grün ist.
 3. Neue Entry-QRs drucken, falls Token rotiert wurden.
+
+**Demo (`schulnavigator.mpz.schule`):** `SN_ACCESS_MODE=open` ([ADR-034](../dokumentation/adr/034-demo-ohne-eintritts-qr.md)). Kein Eintritts-QR. `SN_EMBED_ANCESTORS` bleibt leer, Framing ist nicht Teil der Demo.
 
 **`open` + Einbettung (separates Deployment):** `SN_ACCESS_MODE=open`, `SN_EMBED_ANCESTORS=https://…` (Schulwebsite-Origin). Vor Go-Live: `curl -sSI https://… \| grep -iE 'content-security-policy|x-frame-options'` — kein widersprüchliches `X-Frame-Options` vom Proxy.
 
@@ -706,7 +708,7 @@ curl -sS https://39-gs.mpz.schule/eintritt | grep -c '39. Grundschule'  # Erwart
 
 Build-Einstellungen: Base **`/app`**, Dockerfile **`/Dockerfile`**, Port **`3000`**, Env `PORT=3000`, `NODE_ENV=production`.
 
-**Feature-QA:** lokal (`npm run dev`) oder auf der Demo `schulnavigator.mpz.schule`. Die Demo ist die Entwicklungsinstanz. Build- und Laufzeitvariable `SN_INSTANCE=demo` (beides setzen). Dann ersetzt das Image die Schultexte, Raumbilder, QR-Druckdateien, Manifeste, Brand-READMEs und das Badge durch den Seed in `app/demo-seed/`. Ohne die Variable bleibt der Build der Schulstand. Im gated-Modus darf `SN_ACCESS_TOKENS` der Demo keine Token aus `lib/access-token-constants.mjs` enthalten, sonst startet der Container nicht. `SN_ACCESS_MODE=open` auf der Demo nicht setzen. **Prod-Smoke und QR-Basis-URL der Schule immer `39-gs.mpz.schule`**. Siehe [`lokal-testen-und-anschauen.md`](lokal-testen-und-anschauen.md).
+**Feature-QA:** lokal (`npm run dev`) oder auf der Demo `schulnavigator.mpz.schule`. Die Demo ist die Entwicklungsinstanz. Build- und Laufzeitvariable `SN_INSTANCE=demo` (beides setzen). Dann ersetzt das Image die Schultexte, Raumbilder, QR-Druckdateien, Manifeste, Brand-READMEs und das Badge durch den Seed in `app/demo-seed/`. Ohne die Variable bleibt der Build der Schulstand. Die Demo läuft mit `SN_ACCESS_MODE=open` und braucht keinen Eintritts-QR. Falls die Demo wieder `gated` läuft, darf `SN_ACCESS_TOKENS` keine Token aus `lib/access-token-constants.mjs` enthalten, sonst startet der Container nicht. **Prod-Smoke und QR-Basis-URL der Schule immer `39-gs.mpz.schule`**. Siehe [`lokal-testen-und-anschauen.md`](lokal-testen-und-anschauen.md).
 
 **Pflicht bei jeder neuen Application:** unter **Advanced** / **Build** → **Git Submodules deaktivieren** (sonst schlägt der Clone wegen privater Submodule in [`.gitmodules`](../.gitmodules) fehl — siehe Abschnitt unten).
 

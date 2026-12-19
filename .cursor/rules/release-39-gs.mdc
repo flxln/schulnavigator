@@ -16,7 +16,7 @@ Ersetzt die eingefrorene Regel `branch-freeze-kunde.mdc`. Entscheidung: [ADR-028
 ## Coolify / Deploy
 
 - **GS39-Prod:** Application `jjgl5u105ucxjvbeuwflsjq4`, Branch **`release/39-gs`**, Auto-Deploy **aus**, URL **`https://39-gs.mpz.schule`**.
-- **Demo:** `schulnavigator.mpz.schule` (Application `q1a8t4zswynvgutbw9og5l7n`), Branch **`main`**, Auto-Deploy aus, nur synthetische Daten, eigene Volumes und Tokens ([ADR-033](../../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md)). Redeploy erlaubt, aber erst mit synthetischem Content (#282). Nie auf `release/39-gs` umstellen.
+- **Demo:** `schulnavigator.mpz.schule` (Application `q1a8t4zswynvgutbw9og5l7n`), Branch **`main`**, Auto-Deploy aus, nur synthetische Daten, eigene Volumes, `SN_ACCESS_MODE=open` ohne Eintritts-QR ([ADR-033](../../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md), [ADR-034](../../dokumentation/adr/034-demo-ohne-eintritts-qr.md)). Redeploy erlaubt. Nie auf `release/39-gs` umstellen. Die Schule bleibt `gated`.
 - **Host-Pfade `/data/schulnavigator/*`** gehören nur der GS39-Application. Keine Kopie oder andere Application mountet sie; beim Löschen von Applications nie „Volumes löschen“, ohne die Mounts vorher zu prüfen.
 - Schüler-Medien: Volumes an der GS39-Application plus rsync, unabhängig vom Branch.
 
