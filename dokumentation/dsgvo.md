@@ -22,7 +22,7 @@ Entscheidung: [ADR-005](./adr/005-zugangskontrolle-token.md), Speicher/Durchsetz
 - HttpOnly-Cookie `sn_access` (ADR-007), Ablaufdatum je Profil (Fest: 31.07.2027, Heft: 31.12.2099)
 - Production: Token-Liste aus `SN_ACCESS_TOKENS` (nicht im Quellcode); Default-Modus `gated`
 - Keine Besucher-Accounts; Stempel-Fortschritt nur lokal auf dem Gerät
-- **`SN_ACCESS_MODE=open`:** Kein Zugangs-Gate — nur für bewusst offene Deployments (z. B. Website-Einbettung); DSB-Einordnung vor Aktivierung klären
+- **`SN_ACCESS_MODE=open`:** Kein Zugangs-Gate. Auf der Demo `schulnavigator.mpz.schule` gesetzt, weil dort nur synthetische Daten liegen ([ADR-034](./adr/034-demo-ohne-eintritts-qr.md)). Für andere Deployments (z. B. Website-Einbettung) DSB-Einordnung vor Aktivierung klären. Die Schul-Instanz bleibt `gated`.
 - **Einbettung der App** (`SN_EMBED_ANCESTORS`, CSP `frame-ancestors`): Parent-Seite kann Nutzungskontext ändern — Datenschutzerklärung und Verantwortlichkeit der einbettenden Schulwebsite prüfen
 
 ## Hosting & Datenspeicherung

@@ -97,7 +97,7 @@ Komponenten unter [`app/components/raum-viewer/`](../app/components/raum-viewer/
 | Fallback | Wischen, Tap; Banner wenn Orientierung fehlt; `sessionStorage`-Merker iOS + 2s-Watchdog bei fehlenden Events |
 | Onboarding (#107) | Einmaliges Overlay „Links oder rechts wischen“ (`PanOnboardingOverlay`); `localStorage` `schulnav.pan-onboarding.seen`; auf iOS erst nach Gyro-Berechtigung |
 | Ohne `bild` | Statisches Layout + Medienliste ([ADR-006](./adr/006-raum-viewer-gyro-hotspots.md)) |
-| Demo | `/raum/klassenzimmer` (4 Hotspots, 4 Medientypen inkl. Markdown-Text inline, echte Dateien unter `/media/klassenzimmer/`); `/raum/musik` (2 Hotspots, 4 Medientypen, Platzhalter `/demo/`); `/raum/daz`, `/raum/pc-raum` (Maskottchen-Dialog-Hotspots, [ADR-011](./adr/011-dialog-mascot-hotspots.md), Audio [ADR-010](./adr/010-dialog-cutscene-gated-audio.md)) — Gyro/Dialog auf iPhone nur unter **HTTPS**; Eintritt zuerst `/eintritt?t=fest-2026` |
+| Demo | `/raum/klassenzimmer` (4 Hotspots, 4 Medientypen inkl. Markdown-Text inline, echte Dateien unter `/media/klassenzimmer/`); `/raum/musik` (2 Hotspots, 4 Medientypen, Platzhalter `/demo/`); `/raum/daz`, `/raum/pc-raum` (Maskottchen-Dialog-Hotspots, [ADR-011](./adr/011-dialog-mascot-hotspots.md), Audio [ADR-010](./adr/010-dialog-cutscene-gated-audio.md)). Gyro/Dialog auf iPhone nur unter **HTTPS**. Live-Demo: `https://schulnavigator.mpz.schule` ohne Eintritts-QR ([ADR-034](./adr/034-demo-ohne-eintritts-qr.md)). |
 
 **Raumbilder (#17 / #27):** **8/11** Stationen mit Panorama 3:1 in `public/stations/` (Juni 2026, Git LFS); `kunst`/`hort` noch 4:3; `schulsozialarbeit` ohne `bild`. **Panorama** (≥ **2,5 : 1**, min. 2400 px Breite) bleibt ideal. Die App **zoomt** schmalere Bilder automatisch so, dass horizontal mindestens **`MIN_PAN_DISPLAY_RATIO` (2)** erreicht wird (`roomPanZoom`) — dabei entsteht **vertikaler Beschnitt**. Hotspot-**`x`**: Quellbild (0–1); **`y`**: sichtbarer Ausschnitt (0 oben, 1 unten), siehe [ADR-014](./adr/014-mascot-size-json.md) und `content-einpflegen.md`. Konstanten: `lib/raum-viewer/constants.ts`, Geometrie: `room-pan-zoom.ts`, `clip-zone.ts`. Briefing: [`zuordnung-stationen-bilder.md`](../auftraggeber/material/stationen/zuordnung-stationen-bilder.md). **Viewport / Zoom-Sperre:** [`app/app/layout.tsx`](../app/app/layout.tsx) — `viewport` (`device-width`, `userScalable: false`, `maximumScale: 1`); `body` `touch-action: manipulation` (Doppel-Tipp); [`DisableZoom`](../app/components/ui/disable-zoom.tsx) im Root-Layout blockiert Pinch auf iOS (`touchmove` mit >1 Finger, `gesturestart`, jeweils `passive: false`).
 
@@ -224,11 +224,11 @@ Vollständige Ablagekonventionen (Pfade, Autorenzone, Laufzeit): [`verzeichnisst
 
 - **Produktion:** MPZ-VPS bei IONOS, gemanagt über Coolify, deployed als Docker-Container ([`anleitungen/fuer-entwickler.md`](../anleitungen/fuer-entwickler.md) — Abschnitt „Coolify“).
 - **Öffentliche URL (GS39, Branch `release/39-gs`):** `https://39-gs.mpz.schule` — erreichbar über MPZ-Wildcard-DNS **`*.mpz.schule`** → Coolify-VPS `217.154.120.240`.
-- **Demo-URL:** `https://schulnavigator.mpz.schule`: Demo- und Testinstanz, Branch `main`, Auto-Deploy aus, nur synthetische Daten, keine Schüler-Medien-Volumes ([ADR-033](./adr/033-demo-instanz-schulnavigator-mpz-schule.md)).
+- **Demo-URL:** `https://schulnavigator.mpz.schule`: Demo- und Testinstanz, Branch `main`, Auto-Deploy aus, nur synthetische Daten, keine Schüler-Medien-Volumes, Zugang `open` ohne Eintritts-QR ([ADR-033](./adr/033-demo-instanz-schulnavigator-mpz-schule.md), [ADR-034](./adr/034-demo-ohne-eintritts-qr.md)).
 - **Image:** [`app/Dockerfile`](../app/Dockerfile) — Multi-Stage, `output: 'standalone'`, Health `GET /api/health`, Container-Port **`PORT=3000`** (Coolify „Ports Exposes“ = `3000`).
 - **Suchmaschinen:** `robots.txt` mit `Disallow: /` und `noindex` im Root-Layout (Issue #16); Verfeinerung in #23 möglich.
 - **Coolify GS39-Prod:** Application `jjgl5u105ucxjvbeuwflsjq4` (`schulnavigator:development-feature`) — Projekt **Schulprojekte**, Domain **`39-gs.mpz.schule`**, Branch **`release/39-gs`**, Auto-Deploy aus ([ADR-028](./adr/028-main-und-release-39-gs.md)).
-- **Coolify Legacy:** Application `q1a8t4zswynvgutbw9og5l7n` — Domain `schulnavigator.mpz.schule`. Nicht neu deployen.
+- **Coolify Demo:** Application `q1a8t4zswynvgutbw9og5l7n`, Domain `schulnavigator.mpz.schule`, Branch `main`, Auto-Deploy aus, `SN_INSTANCE=demo`, `SN_ACCESS_MODE=open`.
 
 ### Voraussetzungen fürs Dockerfile
 
