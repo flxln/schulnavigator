@@ -2,28 +2,11 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const MEDIA_EXT = new Set([
-  '.jpg',
-  '.jpeg',
-  '.png',
-  '.webp',
-  '.gif',
-  '.mp4',
-  '.mp3',
-  '.wav',
-  '.pdf',
-])
-
 const BRAND_FILES = [
   'public/brand/logos/jubilaeum-lockup.svg',
   'public/brand/logos/badge.svg',
   'public/brand/hub/gs39-front-outline.svg',
 ]
-
-function extname(name) {
-  const dot = name.lastIndexOf('.')
-  return dot === -1 ? '' : name.slice(dot).toLowerCase()
-}
 
 function walkFiles(dir, out = []) {
   if (!existsSync(dir)) return out
@@ -39,8 +22,14 @@ export function removeSchoolMedia(appRoot) {
   const roots = ['public/stations', 'public/demo', 'public/qr', 'public/media']
   for (const rel of roots) {
     for (const file of walkFiles(join(appRoot, rel))) {
-      if (MEDIA_EXT.has(extname(file))) rmSync(file)
+      const base = file.split(/[/\\]/).pop() ?? ''
+      if (base === '.gitkeep') continue
+      rmSync(file)
     }
+  }
+  const brandDir = join(appRoot, 'public/brand')
+  for (const file of walkFiles(brandDir)) {
+    if (file.endsWith('README.md')) rmSync(file)
   }
   for (const rel of BRAND_FILES) {
     const path = join(appRoot, rel)
