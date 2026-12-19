@@ -95,3 +95,11 @@ typ: wissen
 ---
 
 **Empfehlung an Schritt 02 (Plan härten):** L1 zuerst, weil es Kriterium, Smoke, Dateitabelle und Redeploy-Regel gleichzeitig ändert und sonst Schritt 3 das Issue mit falschem Beleg schließt. L2 und L3 sind je drei Zeilen in den Tabellen „Coolify-Soll" und „Fehlercodes & Validierungsregeln" plus eine Einschränkung in Kriterium 4. Kein Fund verlangt eine neue Datei, ein neues Issue oder eine Messung; die Code-Art des L1-Fixes und die Testfälle beschreibt 1a.
+
+---
+
+## Ausführung
+
+- **Commit:** `pipeline-git commit --schritt 1`, Commit `e066d88` (dieser Bericht). Am Plan wurde nur die Kurzfassung ersetzt; `.cursor/` ist gitignored, die Plan-Datei bleibt lokal.
+- **Touch-Portal-Sync:** ausgeführt, Exit 0 (19.12.2026; `--issue 282 --triage … --premortem-b …`, kein `--next-step`). Portal-Stand danach: `pm_b_status: fertig`, `next_step: 02 härten`.
+
