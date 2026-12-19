@@ -142,10 +142,10 @@ Symbole in der Kette: ⌘, ◆, ‡, ◇. Die Verteilungsregel (mindestens zwei)
 | Gate | Status | Beleg/Entscheidung |
 |------|--------|--------------------|
 | G1 | entfällt | C=1, D=1, keine Unknowns-Exploration. Wird der Token-Schnitt oder der Demo-Build in Schritt 0 strittig (C=2), neu bewerten |
-| G2 | offen | nach 01a und 01b. Opus bleibt, Fable nur bei ungelöstem Blocker zu Auth oder Datenabfluss und mit Freigabe |
+| G2 | passiert | 01a und 01b liegen vor. Opus 5.5 hat den Plan gehärtet, 7/7 Funde. Kein Fable. Rotation der Schul-Token ist E1, nicht Teil von #282 |
 | G3 | offen | Basis, `git diff --name-status`, gelesener Diff, Verifikation. Schritt 4 läuft wegen B=2 auch ohne Abweichung. Modell Hydrogen ◇ `high`, solange der Gemini-Pool reicht. Sonst Sonnet 5.5 ◇ `high`. Argon ist nicht mehr eingeplant |
 
-**Gate-Protokoll:** (leer)
+**Gate-Protokoll:** 2026-12-19, G2, Opus bestätigt, kein Fable. Belege: `dokumentation/reviews/pre-mortem/pre-mortem-1a-demo-synthetischer-content-282-2026-12-19.md`, `dokumentation/reviews/pre-mortem/pre-mortem-1b-demo-synthetischer-content-282-2026-12-19.md`, Plan lokal `.cursor/plans/issue_282_demo-synthetischer-content_d9677554.plan.md`.
 
 ### Begründung
 
