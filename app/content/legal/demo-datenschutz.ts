@@ -26,7 +26,7 @@ export const demoDatenschutzContent: LegalPageContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Die Demo zeigt einen Beispielrundgang mit erfundenen Texten und einfarbigen Platzhalterbildern. Es gibt keine Nutzerkonten und keine Inhalte einer konkreten Schule.',
+          text: 'Die Demo zeigt einen Beispielrundgang mit erfundenen Texten und Beispielbildern. Es gibt keine Nutzerkonten und keine Inhalte einer konkreten Schule.',
         },
       ],
     },

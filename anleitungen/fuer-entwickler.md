@@ -164,7 +164,7 @@ Alle Befehle im Verzeichnis `app/` ausführen.
 | `npm run validate:hub-config` | Prüft `data/hub-slug-map.json`, `data/station-accents.json`, `data/station-icons.json` — wird von `build` mitaufgerufen |
 | `npm run validate:access-config` | Prüft Token-Konfiguration (Sync mit QR-Specs) — wird von `build` mitaufgerufen |
 | `npm run generate:qr`  | QR-PNGs + Druck-PDFs + `manifest.json` unter `public/qr/` (Issue #15, PDF-Erweiterung #130); `--preset=schulfest` für Schulfest-Set (12 Räume + Entry fest) — [schulfest-gs39-playbook.md](./schulfest-gs39-playbook.md) |
-| `npm run rotate:access-tokens` | Entry-Token rotieren, `access-token-constants.mjs` + Manifeste + beide QR-Sets; Coolify-JSON auf stdout — [#141](https://github.com/flxln/schulnavigator/issues/141), siehe [Token rotieren](#token-pflegen--rotieren) |
+| `npm run rotate:access-tokens` | Entry-Token rotieren, `access-token-constants.mjs` + Manifeste + beide QR-Sets; Coolify-JSON auf stdout — [#141](https://github.com/flxln/schulnavigator/issues/141), siehe [Token rotieren](#token-pflegen--rotieren). **Nicht** für Demo-Token: schreibt Schul-Konstanten und `public/qr/manifest*.json`. |
 
 ---
 
@@ -290,7 +290,7 @@ PORT=3007 HOSTNAME=127.0.0.1 node server.js
 
 ## Deployment (Überblick)
 
-Produktion: Multi-Stage-Image wie in [`app/Dockerfile`](../app/Dockerfile), Health-Check `GET /api/health`. Ziel-Hosting: **MPZ-VPS (IONOS) / Coolify** ([ADR-001](../dokumentation/adr/001-hosting-coolify.md)). **GS39-Live (Branch `release/39-gs`, Auto-Deploy aus):** **`https://39-gs.mpz.schule`**. **Demo:** **`https://schulnavigator.mpz.schule`** (Branch `main`, Auto-Deploy aus, nur synthetische Daten, keine Schüler-Medien-Volumes, [ADR-033](../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md)); erster Redeploy mit synthetischem Content in #282.
+Produktion: Multi-Stage-Image wie in [`app/Dockerfile`](../app/Dockerfile), Health-Check `GET /api/health`. Ziel-Hosting: **MPZ-VPS (IONOS) / Coolify** ([ADR-001](../dokumentation/adr/001-hosting-coolify.md)). **GS39-Live (Branch `release/39-gs`, Auto-Deploy aus):** **`https://39-gs.mpz.schule`**. **Demo:** **`https://schulnavigator.mpz.schule`** (Application `q1a8t4zswynvgutbw9og5l7n`, Branch `main`, Auto-Deploy aus, Build- und Laufzeit-`SN_INSTANCE=demo`, `SN_ACCESS_MODE` nicht setzen (gated, nie `open`), `SN_ACCESS_TOKENS` als Positivliste nur mit Demo-Token aus dem Passwortmanager, `mode: heft`, `expiresAt: 2099-12-31`, keine Host-Volumes `/data/schulnavigator/*`, nur synthetischer Seed, [ADR-033](../dokumentation/adr/033-demo-instanz-schulnavigator-mpz-schule.md)). Redeploy der Demo bewusst von `main` nach #282-Merge; Ergebnis-Zeile siehe Nachtrag in diesem Abschnitt nach grünem Live-Smoke.
 
 Die App setzt **`robots.txt`** (`Disallow: /`) und **`noindex`** im Root-Layout (Phase 1, Issue #16), damit die Subdomain nicht in Suchmaschinen indexiert wird.
 
@@ -405,7 +405,7 @@ npm run rotate:access-tokens                # Tokens + QR-Sets + Test
 
 **Flags:** `--fest-only`, `--heft-only`, `--fest-expires=YYYY-MM-DD`, `--heft-expires=YYYY-MM-DD`, `--no-qr`, `--no-test`, `--entropy-bytes=N`
 
-Das Skript erzeugt Zufallstokens (`fest-…` / `heft-…`), schreibt [`app/lib/access-token-constants.mjs`](../app/lib/access-token-constants.mjs), gibt `SN_ACCESS_TOKENS`-JSON für Coolify aus, führt `npm run test` und `generate:qr` (volles Set + `--preset=schulfest`) aus.
+Das Skript erzeugt Zufallstokens (`fest-…` / `heft-…`), schreibt [`app/lib/access-token-constants.mjs`](../app/lib/access-token-constants.mjs), gibt `SN_ACCESS_TOKENS`-JSON für Coolify aus, führt `npm run test` und `generate:qr` (volles Set + `--preset=schulfest`) aus. Für die Demo-Application `q1a8t4zswynvgutbw9og5l7n` nicht verwenden: Demo-Token nur manuell erzeugen und in Coolify setzen.
 
 **Manuell nach Rotation:**
 
@@ -629,7 +629,7 @@ docker exec -u nextjs <container_id> test -r /app/public/media && echo OK
 
 **`open` + Einbettung (separates Deployment):** `SN_ACCESS_MODE=open`, `SN_EMBED_ANCESTORS=https://…` (Schulwebsite-Origin). Vor Go-Live: `curl -sSI https://… \| grep -iE 'content-security-policy|x-frame-options'` — kein widersprüchliches `X-Frame-Options` vom Proxy.
 
-Beispiel `SN_ACCESS_TOKENS` (GS39 Post-Fest — `mode` bei fest-Token in ENV darf `fest` bleiben; effektiver Hub-Modus aus Code):
+Beispiel `SN_ACCESS_TOKENS` (nur GS39; bei fest-Token in ENV darf `mode` `fest` bleiben, effektiver Hub-Modus aus Code. Demo-Token: ein Eintrag, `mode` `heft`, `expiresAt` `2099-12-31`, Wert aus Passwortmanager, nicht aus `access-token-constants.mjs`):
 
 ```json
 [
@@ -672,6 +672,20 @@ curl -sS https://39-gs.mpz.schule/robots.txt
 
 **Browser:** Entry `?t=<fest-token>` → Puzzle-Hub gesperrt + `/scan`; `?t=<heft-token>` → voller Hub; `/eintritt` ohne Cookie = Hinweis.
 
+**Smoke Demo** (`BASE=https://schulnavigator.mpz.schule`, Token nur aus Passwortmanager, nicht in die Shell tippen):
+
+```bash
+curl -sS "$BASE/api/health"
+curl -sS "$BASE/impressum" | grep -c '39. Grundschule'    # Erwartung: 0
+curl -sS "$BASE/datenschutz" | grep -c einfarbig          # Erwartung: 0
+curl -sS "$BASE/eintritt" | grep -c '39. Grundschule'     # Erwartung: 0
+curl -sSI "$BASE/qr/manifest.json" | head -1              # Erwartung nach #282-Redeploy: 404
+curl -sSI "$BASE/stations/klassenzimmer.jpg" | grep -i content-length
+# Erfolg mit Demo-Token: read -rs DEMO_TOKEN; curl -sSI "$BASE/eintritt?t=$DEMO_TOKEN" | grep -i set-cookie
+# Schul-Token (release/39-gs) setzen kein sn_access — Skript in #282-Plan, keine Werte ausgeben
+curl -sS https://39-gs.mpz.schule/eintritt | grep -c '39. Grundschule'  # Erwartung: ≥1
+```
+
 **Troubleshooting:** Antwort **`503`** / Text **`no available server`** → Proxy (Traefik) ist erreichbar, aber **kein laufender App-Container** hinter der Domain (Coolify-Application noch nicht deployed, Build fehlgeschlagen oder Container crashed) — in Coolify **Logs** und **Deployments** prüfen. **`curl: (60) SSL certificate problem`** → Zertifikatskette oder lokales Trust-Store; zur Abgrenzung im **Browser** öffnen oder Let's-Encrypt-Erneuerung in Coolify prüfen.
 
 **Build schlägt fehl:** `Cannot find module '@tailwindcss/postcss'` (Next/Turbopack bei `globals.css`) — Coolify setzt beim Image-Build oft **`NODE_ENV=production`**. Dann installiert ein nacktes **`npm ci`** keine `devDependencies`, obwohl `next build` PostCSS/Tailwind-Plugins daraus braucht. Im Repo ist die **`deps`-Stage** im [`app/Dockerfile`](../app/Dockerfile) auf **`RUN npm ci --include=dev`** gestellt; nach Pull erneut deployen. Im Log zur Kontrolle: **hunderte** installierte Pakete in der deps-Stage, nicht nur ~20.
@@ -692,7 +706,7 @@ curl -sS https://39-gs.mpz.schule/robots.txt
 
 Build-Einstellungen: Base **`/app`**, Dockerfile **`/Dockerfile`**, Port **`3000`**, Env `PORT=3000`, `NODE_ENV=production`.
 
-**Feature-QA:** lokal (`npm run dev`) oder auf der Demo `schulnavigator.mpz.schule`. Die Demo ist die Entwicklungsinstanz. Build- und Laufzeitvariable `SN_INSTANCE=demo` (beides setzen). Dann ersetzt das Image die Schultexte, Raumbilder, QR-Druckdateien und das Badge durch den Seed in `app/demo-seed/`. Ohne die Variable bleibt der Build der Schulstand. `SN_ACCESS_TOKENS` der Demo darf die Token aus `lib/access-token-constants.mjs` nicht enthalten, sonst startet der Container nicht. **Prod-Smoke und QR-Basis-URL der Schule immer `39-gs.mpz.schule`**. Siehe [`lokal-testen-und-anschauen.md`](lokal-testen-und-anschauen.md).
+**Feature-QA:** lokal (`npm run dev`) oder auf der Demo `schulnavigator.mpz.schule`. Die Demo ist die Entwicklungsinstanz. Build- und Laufzeitvariable `SN_INSTANCE=demo` (beides setzen). Dann ersetzt das Image die Schultexte, Raumbilder, QR-Druckdateien, Manifeste, Brand-READMEs und das Badge durch den Seed in `app/demo-seed/`. Ohne die Variable bleibt der Build der Schulstand. Im gated-Modus darf `SN_ACCESS_TOKENS` der Demo keine Token aus `lib/access-token-constants.mjs` enthalten, sonst startet der Container nicht. `SN_ACCESS_MODE=open` auf der Demo nicht setzen. **Prod-Smoke und QR-Basis-URL der Schule immer `39-gs.mpz.schule`**. Siehe [`lokal-testen-und-anschauen.md`](lokal-testen-und-anschauen.md).
 
 **Pflicht bei jeder neuen Application:** unter **Advanced** / **Build** → **Git Submodules deaktivieren** (sonst schlägt der Clone wegen privater Submodule in [`.gitmodules`](../.gitmodules) fehl — siehe Abschnitt unten).
 
